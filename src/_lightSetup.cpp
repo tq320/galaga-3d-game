@@ -1,5 +1,5 @@
 #include "_lightSetup.h"
-
+//
 _lightSetup::_lightSetup()
 {
     //ctor

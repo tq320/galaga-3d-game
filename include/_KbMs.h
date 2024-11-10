@@ -7,6 +7,7 @@
 #include<_Skybox2.h>
 #include<_Camera.h>
 #include<_2DPlayer.h>
+#include<_ModelLoaderMD2.h>
 
 class _KbMs
 {
@@ -22,9 +23,11 @@ class _KbMs
     void keyPress(_Skybox2*);
     void keyPress(_Camera*);
     void keyPress(_2DPlayer*);
+    void keyPress(_ModelLoaderMD2*);
     void moveBck(_parallax *,float);
     void keyUp();
     void keyUp(_2DPlayer*);
+    void keyUp(_ModelLoaderMD2*);
 
     void mouseEventDown(_Models*, double, double);
     void MouseEventUp();

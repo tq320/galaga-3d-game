@@ -13,8 +13,8 @@ class _Camera
         vec3 des;
         vec3 upVec;
 
-        float thetaX;
-        float thetaY;
+        float thetaX=0;
+        float thetaY=0;
 
         float zoom;
 

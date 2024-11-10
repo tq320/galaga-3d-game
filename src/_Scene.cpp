@@ -9,6 +9,7 @@
 #include<_2DPlayer.h>
 #include<_Bullets.h>
 #include<_Collision.h>
+#include<_ModelLoaderMD2.h>
 
 _lightSetup *MyLight = new _lightSetup();
 _Models *teaPot = new _Models();
@@ -20,6 +21,7 @@ _Camera *cam = new _Camera();
 _2DPlayer *pl = new _2DPlayer();
 _Bullets b[20];
 _Collision *hit = new _Collision();
+_ModelLoaderMD2 *mdl3D = new _ModelLoaderMD2();
 
 _Scene::_Scene()
 {
@@ -36,8 +38,8 @@ _Scene::~_Scene()
 GLint _Scene::initGL()
 {
     glShadeModel(GL_SMOOTH);  // for smooth render
-    glClearColor(0,0,0,0);  // Background color
-    glClearDepth(5.0f);  // test on Depth layer
+    glClearColor(1,1,1,1);  // Background color
+    glClearDepth(2.0f);  // test on Depth layer
     glEnable(GL_DEPTH_TEST);  // activate depth Test
     glDepthFunc(GL_LEQUAL);  // Depth function type
     glEnable(GL_COLOR_MATERIAL);
@@ -50,6 +52,7 @@ GLint _Scene::initGL()
     cam->camInit();
 
     glEnable(GL_TEXTURE_2D);
+    mdl3D->initModel("models/Tekk/tris.md2");
     teaPot->initModel("images/tex.jpg");
     plx->parallaxInit("images/bck.jpg");
     sky->skyBoxInit();
@@ -71,6 +74,7 @@ GLint _Scene::drawScene()
 
     cam->setUpCam();
 
+    wireFrame? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE): glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
     glPushMatrix();
     teaPot->moveModel();
@@ -92,6 +96,10 @@ GLint _Scene::drawScene()
     glPushMatrix();
     //sky->drawSkyBox();
     sky2->skyBoxDraw();
+    glPopMatrix();
+
+    glPushMatrix();
+
     glPopMatrix();
 
     for (int i = 0; i < 20; i++){
@@ -116,10 +124,19 @@ GLint _Scene::drawScene()
         b[i].bulletAction();
     }
 
+    glPopMatrix();
+    glPushMatrix();
+    mdl3D->actions();
+    mdl3D->Draw();
+    glPopMatrix();
+    glPushMatrix();
+
     glDisable(GL_LIGHTING);
     pl->drawPlayer();
     pl->actions();
     glEnable(GL_LIGHTING);
+
+    glPopMatrix();
 
     return true;
 }
@@ -188,11 +205,13 @@ int _Scene::winMsg (
         //KbMs->keyPress(sky2);
         KbMs->keyPress(cam);
         KbMs->keyPress(pl);
+        KbMs->keyPress(mdl3D);
         break;
 
     case WM_KEYUP:
         KbMs->keyUp();
         KbMs->keyUp(pl);
+        KbMs->keyUp(mdl3D);
         break;
 
     case WM_MOUSEWHEEL:

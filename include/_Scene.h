@@ -15,6 +15,7 @@ class _Scene
 
         int winMsg(HWND,UINT,WPARAM,LPARAM);
         WPARAM wParam;
+        bool wireFrame = false;
 
         float screenWidth,screenHeight;
 

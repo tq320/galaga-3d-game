@@ -153,6 +153,37 @@ void _KbMs::keyPress(_Camera* cam)
     }
 }
 
+void _KbMs::keyPress(_ModelLoaderMD2* MD2)
+{
+    switch(wParam)
+    {
+    case VK_LEFT:
+        MD2->actionTrigger = MD2->RUN;
+        MD2->dirAngleZ = 180;
+        break;
+    case VK_RIGHT:
+        MD2->actionTrigger = MD2->RUN;
+        MD2->dirAngleZ = 0;
+        break;
+    case VK_UP:
+        MD2->actionTrigger = MD2->JUMP;
+        break;
+    case VK_DOWN:
+        MD2->actionTrigger = MD2->CRSTAND;
+        break;
+    case VK_SPACE:
+        MD2->actionTrigger = MD2->ATTACK;
+        break;
+    }
+}
+
+void _KbMs::keyUp(_ModelLoaderMD2* MD2)
+{
+    MD2->actionTrigger = MD2->STAND;
+}
+
+
+
 
 /* MOUSE *********************************************************************************************************/
 

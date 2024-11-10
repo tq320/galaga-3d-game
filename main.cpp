@@ -371,6 +371,10 @@ int WINAPI WinMain(
 					return 0;	        // Quit If Window Was Not Created
 				}
 			}
+			if (keys[VK_F3])		    // Is F3 Being Pressed?
+			{
+				Scene->wireFrame = !Scene->wireFrame;
+			}
 		}
 	}
 

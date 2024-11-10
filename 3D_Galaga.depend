@@ -1,0 +1,140 @@
+# depslib dependency file v1.0
+1729120731 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_2dplayer.cpp
+	"_2DPlayer.h"
+
+1728517284 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_2dplayer.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1730332894 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_common.h
+	<string.h>
+	<GL/glut.h>
+	<stdlib.h>
+	<iostream>
+	<windows.h>
+	<gl/gl.h>
+	<time.h>
+	<cmath>
+
+315558000 c:\users\vzzn5\desktop\csci191t\common\include\gl\glut.h
+	<string.h>
+	<windows.h>
+	<stdlib.h>
+	<GL/gl.h>
+	<GL/glu.h>
+
+1726703349 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_textureloader.h
+	<_Common.h>
+	<SOIL.h>
+
+1726701428 c:\users\vzzn5\desktop\csci191t\common\include\soil.h
+
+1727307400 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_timer.h
+	<_Common.h>
+
+1729554485 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_bullets.cpp
+	"_Bullets.h"
+
+1729554465 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_bullets.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1730159223 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_camera.cpp
+	"_Camera.h"
+
+1730942193 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_camera.h
+	<_Common.h>
+
+1730332347 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_collision.cpp
+	"_Collision.h"
+
+1730332104 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_collision.h
+	"_Common.h"
+
+1730333130 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_models.cpp
+	"_Models.h"
+
+1730332928 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_models.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1729725169 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_parallax.cpp
+	"_parallax.h"
+
+1727307524 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_parallax.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1727741822 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_skybox.cpp
+	"_SkyBox.h"
+
+1727738335 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_skybox.h
+	<_Common.h>
+	<_TextureLoader.h>
+
+1728519582 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_skybox2.cpp
+	"_Skybox2.h"
+
+1727911461 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_skybox2.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1729725854 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_textureloader.cpp
+	"_TextureLoader.h"
+
+1727307400 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_timer.cpp
+	"_Timer.h"
+
+1730772076 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\main.cpp
+	<windows.h>
+	<_Common.h>
+	<_Scene.h>
+
+1730771790 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_scene.h
+	<_Common.h>
+
+1730944785 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
+	"_KbMs.h"
+
+1730944216 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_kbms.h
+	<_Common.h>
+	<_Models.h>
+	<_parallax.h>
+	<_SkyBox.h>
+	<_Skybox2.h>
+	<_Camera.h>
+	<_2DPlayer.h>
+	<_ModelLoaderMD2.h>
+
+1730943892 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_modelloadermd2.h
+	<_Common.h>
+	<_TextureLoader.h>
+	"Anorms.h"
+
+1730769372 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\anorms.h
+
+1730775350 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_lightsetup.cpp
+	"_lightSetup.h"
+
+1730775335 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_lightsetup.h
+	<_Common.h>
+
+1730944327 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
+	"_Scene.h"
+	<_lightSetup.h>
+	<_Models.h>
+	<_KbMs.h>
+	<_parallax.h>
+	<_SkyBox.h>
+	<_Skybox2.h>
+	<_Camera.h>
+	<_2DPlayer.h>
+	<_Bullets.h>
+	<_Collision.h>
+	<_ModelLoaderMD2.h>
+

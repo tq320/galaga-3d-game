@@ -1,7 +1,7 @@
 #ifndef _LIGHTSETUP_H
 #define _LIGHTSETUP_H
 #include <_Common.h>
-
+//
 class _lightSetup
 {
     public:
