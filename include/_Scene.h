@@ -23,6 +23,7 @@ class _Scene
         GLdouble mouseY;
         GLdouble mouseZ;
         int mouseClicks=0;
+        int level;
 
     protected:
 

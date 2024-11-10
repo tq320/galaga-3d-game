@@ -17,6 +17,8 @@ _KbMs *KbMs = new _KbMs();
 _parallax *plx = new _parallax();
 _SkyBox *sky = new _SkyBox();
 _Skybox2 *sky2 = new _Skybox2();
+_Skybox2 *skyLvl1 = new _Skybox2();
+_Skybox2 *skyLvl2 = new _Skybox2();
 _Camera *cam = new _Camera();
 _2DPlayer *pl = new _2DPlayer();
 _Bullets b[20];
@@ -28,6 +30,7 @@ _Scene::_Scene()
     //ctor
     screenWidth = GetSystemMetrics(SM_CXSCREEN);
     screenHeight = GetSystemMetrics(SM_CYSCREEN);
+    level = 1;
 }
 
 _Scene::~_Scene()
@@ -57,6 +60,10 @@ GLint _Scene::initGL()
     plx->parallaxInit("images/bck.jpg");
     sky->skyBoxInit();
     sky2->skyBoxinit("images/bk.png");
+
+    skyLvl1->skyBoxinit("images/skyst.png");
+    skyLvl2->skyBoxinit("images/spacest.png");
+
     pl->initPlayer(6,4,"images/pl2.png");
 
     for (int i = 0; i < 20; i++){
@@ -94,8 +101,12 @@ GLint _Scene::drawScene()
 
 
     glPushMatrix();
-    //sky->drawSkyBox();
-    sky2->skyBoxDraw();
+    if (level == 1) {
+        skyLvl1->skyBoxDraw();
+    }
+    if (level == 2) {
+        skyLvl2->skyBoxDraw();
+    }
     glPopMatrix();
 
     glPushMatrix();

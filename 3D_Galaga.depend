@@ -95,7 +95,7 @@
 	<_Common.h>
 	<_Scene.h>
 
-1730771790 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_scene.h
+1731214970 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_scene.h
 	<_Common.h>
 
 1730944785 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
@@ -124,7 +124,7 @@
 1730775335 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_lightsetup.h
 	<_Common.h>
 
-1730944327 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
+1731215693 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
 	"_Scene.h"
 	<_lightSetup.h>
 	<_Models.h>
@@ -137,4 +137,17 @@
 	<_Bullets.h>
 	<_Collision.h>
 	<_ModelLoaderMD2.h>
+
+1730944352 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_modelloadermd2.cpp
+	"_ModelLoaderMD2.h"
+
+1730941913 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_t.cpp
+	"_t.h"
+
+1730941913 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_t.h
+
+1730770396 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\dummy.cpp
+	"dummy.h"
+
+1730770396 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\dummy.h
 
