@@ -14,6 +14,8 @@ class _Obstacle
 
         _Timer *myTime = new _Timer();
         _TextureLoader *myTex = new _TextureLoader();
+        int hitCount;
+        bool playerCollision;
 
         vec3 pos;
 

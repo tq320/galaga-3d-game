@@ -45,7 +45,8 @@ _Scene::_Scene()
     screenWidth = GetSystemMetrics(SM_CXSCREEN);
     screenHeight= GetSystemMetrics(SM_CYSCREEN);
     hitCount = 0;
-    numOfObs = 50;
+    numOfObs = 10;
+    level = 1;
 }
 
 _Scene::~_Scene()
@@ -69,12 +70,11 @@ GLint _Scene::initGL()
 
      cam->camInit();
 
-     plx->parallaxInit("images/lavaFloor.jpg");
+     plx->parallaxInit("images/asteroidFloor.jfif");
      sky->skyBoxInit();
      sky2->skyBoxinit("images/asteroidst.png");
      mdl3D->initModel("models/Fighter/fighter.md2");
 
-    sceneTime->startTime = clock();
 
     //Initializing landing menu page
     menuPage->menuInit("images/landingPage.png", menuPage->LANDING);
@@ -170,6 +170,54 @@ GLint _Scene::drawScene()
     }
     else{
 
+        if (!start){
+            sceneTime->startTime = clock();
+            start = true;
+        }
+
+        if (hitCount>=7){
+            cam->camInit();
+            plx->parallaxInit("images/asteroidFloor.jfif");
+            sky->skyBoxInit();
+            sky2->skyBoxinit("images/asteroidst.png");
+            mdl3D->initModel("models/Fighter/fighter.md2");
+            for (int i = 0; i < numOfObs; i++)
+            {
+                obs[i].initOb(i, "images/asteroid.jfif");
+            }
+            hitCount = 0;
+            level = 1;
+            sceneTime->startTime = clock();
+        }
+        else if (time > 20 && level == 1){
+            cam->camInit();
+            plx->parallaxInit("images/hyperdrive.jfif");
+            sky->skyBoxInit();
+            sky2->skyBoxinit("images/nspacest.png");
+            mdl3D->initModel("models/Fighter/fighter.md2");
+            for (int i = 0; i < numOfObs+3; i++)
+            {
+                obs[i].initOb(i, "images/asteroid.jfif");
+            }
+            hitCount = 0;
+            level = 2;
+            sceneTime->startTime = clock();
+        }
+        else if (time > 20 && level == 2){
+            cam->camInit();
+            plx->parallaxInit("images/rainbow.png");
+            sky->skyBoxInit();
+            sky2->skyBoxinit("images/skyst.png");
+            mdl3D->initModel("models/Fighter/fighter.md2");
+            for (int i = 0; i < numOfObs+5; i++)
+            {
+                obs[i].initOb(i, "images/asteroid.jfif");
+            }
+            hitCount = 0;
+            level = 3;
+            sceneTime->startTime = clock();
+        }
+
         cam->setUpCam();  // set up camera transformations(gluLookAt)
 
         glPushMatrix();
@@ -196,20 +244,19 @@ GLint _Scene::drawScene()
         mdl3D->Draw();
         glPopMatrix();
 
-for (int i = 0; i < 20; i++){
-        b[i].drawBullet();
- for (int j = 0; j< numOfObs; j++) {
-{
-    if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4.0))
-    {
-        obs[j].initOb(j,"nothing");
-        //std::cout<< "pos y(t):" << t[j].pos.y/10;
-        //std::cout<< "   pos y(b):" << b[i].pos.y << endl;
-}
-}
- }
-        b[i].bulletAction();
-    }
+        for (int i = 0; i < 20; i++){
+            b[i].drawBullet();
+            for (int j = 0; j< numOfObs; j++) {
+                if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4.0))
+                {
+                    obs[j].collided();
+                    //std::cout<< "pos y(t):" << t[j].pos.y/10;
+                    //std::cout<< "   pos y(b):" << b[i].pos.y << endl;
+                }
+
+            }
+            b[i].bulletAction();
+        }
 
         // draw obstacles
         for (int i = 0; i < numOfObs; i++) {
@@ -220,6 +267,7 @@ for (int i = 0; i < 20; i++){
 
             // collision detection
             if (hit->isCubicCollision(mdl3D->pos, obs[i].pos, 4.0)) {
+                obs[i].playerCollision = true;
                 obs[i].collided();
                 hitCount++;
                 cout << "Hit Count: " << hitCount << endl;
@@ -230,14 +278,14 @@ for (int i = 0; i < 20; i++){
         clock_t currTime = clock();
         time = float(currTime - sceneTime->startTime) / CLOCKS_PER_SEC;
 
-        cam->des.x = mdl3D->pos.x / 300 * 15;
+        cam->des.x = mdl3D->pos.x / 300 * 7.5;
 
         //cout << cam->des.x << endl;
 
         //This cout of count is can be used to showcase that game is paused when menus are up
         //cout << "Count: " << count <<endl;
         //count++;
-
+        //cout << mdl3D->pos.x << endl;
     }
 
 

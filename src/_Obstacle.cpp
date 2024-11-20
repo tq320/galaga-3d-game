@@ -18,6 +18,8 @@ _Obstacle::~_Obstacle()
 
 void _Obstacle::initOb(int i, char*fileName)
 {
+    //hitCount = 0;
+    playerCollision = false;
     pos.x = (rand() % 100) / 100.0 * 14.0;
     if (rand() % 2 == 0){
         pos.x = -pos.x;
@@ -99,11 +101,16 @@ void _Obstacle::drawOb()
 // reset position upon collision
 void _Obstacle::collided()
 {
-    pos.z = -100.0;
-    pos.x = (rand() % 100) / 100.0 * 14.0;
-    if (rand() % 2 == 0){
+    //hitCount++;
+    //if (hitCount >= 3 || playerCollision){
+        pos.z = -100.0;
+        pos.x = (rand() % 100) / 100.0 * 14.0;
+        if (rand() % 2 == 0){
         pos.x = -pos.x;
-    }
+        }
+        playerCollision=false;
+        hitCount = 0;
+    //}
 }
 
 

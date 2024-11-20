@@ -180,26 +180,27 @@ void _KbMs::keyPress(_ModelLoaderMD2* MD2)
     {
     case VK_LEFT:
            MD2->actionTrigger= MD2->RUN;
-           MD2->dirAngleZ = 180; // make player face left
-           MD2->pos.x -= 5.0;
-           if (MD2->pos.x < -300){ // left boundary
-            MD2->pos.x = -300;
+           //MD2->dirAngleZ = 180; // make player face left
+           MD2->pos.x -= 10;
+
+           if (MD2->pos.x < -450){ // left boundary
+            MD2->pos.x = -450;
            }
           break;
 
      case VK_RIGHT:
             MD2->actionTrigger= MD2->RUN;
-            MD2->dirAngleZ = 0; // make player face right
-            MD2->pos.x += 5.0;
-            if (MD2->pos.x > 300){ // right boundary
-            MD2->pos.x = 300;
+            //MD2->dirAngleZ = 0; // make player face right
+            MD2->pos.x += 10.0;
+            if (MD2->pos.x > 450){ // right boundary
+            MD2->pos.x = 450;
            }
           break;
 
           //todo
 
      case VK_UP:
-            MD2->dirAngleZ = 90; // make player face forward
+            //MD2->dirAngleZ = 90; // make player face forward
             MD2->actionTrigger= MD2->RUN;
           break;
 
@@ -208,7 +209,7 @@ void _KbMs::keyPress(_ModelLoaderMD2* MD2)
 
 void _KbMs::keyUp(_ModelLoaderMD2* MD2)
 {
-    MD2->dirAngleZ = 90;
+    //MD2->dirAngleZ = 90;
     MD2->actionTrigger = MD2->STAND;
 }
 

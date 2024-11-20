@@ -18,12 +18,14 @@ class _Scene
         float time;
         int numOfObs;
         int hitCount;
+        int level;
 
         int winMsg(HWND,UINT,WPARAM,LPARAM);
         WPARAM wParam;
 
         bool wireFrame = false;
         bool kill = false;
+        bool start = false;
 
       float  screenWidth, screenHeight;
 

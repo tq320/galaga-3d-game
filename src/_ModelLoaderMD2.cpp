@@ -275,7 +275,7 @@ void _ModelLoaderMD2::Draw()
   interp += 10 * (curent_time - last_time);
   Animate (0, 0, &n, &interp);
 
-  glScalef(0.05,0.05,0.05);
+  glScalef(0.025,0.05,0.05);
   glTranslatef (pos.x, pos.y, pos.z);
   glRotatef (-90.0f, 1.0, 0.0, 0.0);
   glRotatef (90, 0.0, 0.0, 1.0);

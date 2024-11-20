@@ -14,7 +14,7 @@ _Camera::~_Camera()
 void _Camera::camInit()
 {
     // initialize camera values
-    eye.x=eye.y=0;eye.z=15.0;
+    eye.x=eye.y=0;eye.z=10;
     des.x=0;des.y=4;des.z=-100;
     upVec.x=upVec.z=0;upVec.y=1.0;
 

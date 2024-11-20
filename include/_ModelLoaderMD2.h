@@ -129,7 +129,7 @@ class _ModelLoaderMD2
           int actionTrigger =0;
           int StartFrame =0;
           int EndFrame;
-          float dirAngleZ =180;
+          float dirAngleZ =90;
           vec3 pos;
 
 	private:
