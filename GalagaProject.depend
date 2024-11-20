@@ -1,0 +1,182 @@
+# depslib dependency file v1.0
+1732070937 source:c:\users\igonz\desktop\csci191t\galagaproject\main.cpp
+	<windows.h>
+	<_Common.h>
+	<_Scene.h>
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_common.h
+	<string.h>
+	<GL/glut.h>
+	<stdlib.h>
+	<iostream>
+	<windows.h>
+	<gl/gl.h>
+	<time.h>
+	<cmath>
+
+1727115007 c:\users\igonz\desktop\csci191t\common\include\gl\glut.h
+	<string.h>
+	<windows.h>
+	<stdlib.h>
+	<GL/gl.h>
+	<GL/glu.h>
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_scene.h
+	<_Common.h>
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_2dplayer.cpp
+	"_2DPlayer.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_2dplayer.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_textureloader.h
+	<_Common.h>
+	<SOIL.h>
+
+1727115007 c:\users\igonz\desktop\csci191t\common\include\soil.h
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_timer.h
+	<_Common.h>
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_bullets.cpp
+	"_Bullets.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_bullets.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_button.cpp
+	"_Button.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_button.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Collision.h>
+
+1732074081 c:\users\igonz\desktop\csci191t\galagaproject\include\_collision.h
+	"_Common.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_camera.cpp
+	"_Camera.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_camera.h
+	<_Common.h>
+
+1732074066 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_collision.cpp
+	"_Collision.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_kbms.cpp
+	"_KbMs.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_kbms.h
+	<_Common.h>
+	<_Models.h>
+	<_parallax.h>
+	<_SkyBox.h>
+	<_Skybox2.h>
+	<_Camera.h>
+	<_2DPlayer.h>
+	<_ModelLoaderMD2.h>
+	<_Menu.h>
+	<_Button.h>
+	<_Collision.h>
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_models.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_parallax.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_skybox.h
+	<_Common.h>
+	<_TextureLoader.h>
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_skybox2.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_modelloadermd2.h
+	<_Common.h>
+	<_TextureLoader.h>
+	"Anorms.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\anorms.h
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_menu.h
+	<_Common.h>
+	<_TextureLoader.h>
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_lightsetup.cpp
+	"_lightSetup.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_lightsetup.h
+	<_Common.h>
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_menu.cpp
+	"_Menu.h"
+
+1732073533 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_modelloadermd2.cpp
+	"_ModelLoaderMD2.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_models.cpp
+	"_Models.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_obstacle.cpp
+	"_Obstacle.h"
+	"_TextureLoader.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_obstacle.h
+	"_Common.h"
+	"_Timer.h"
+	"_TextureLoader.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_parallax.cpp
+	"_parallax.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_skybox.cpp
+	"_SkyBox.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_skybox2.cpp
+	"_Skybox2.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_t.cpp
+	"_t.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\_t.h
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_textureloader.cpp
+	"_TextureLoader.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_timer.cpp
+	"_Timer.h"
+
+1732070941 source:c:\users\igonz\desktop\csci191t\galagaproject\src\dummy.cpp
+	"dummy.h"
+
+1732070938 c:\users\igonz\desktop\csci191t\galagaproject\include\dummy.h
+
+1732074930 source:c:\users\igonz\desktop\csci191t\galagaproject\src\_scene.cpp
+	"_Scene.h"
+	<_lightSetup.h>
+	<_kbMs.h>
+	<_parallax.h>
+	<_SkyBox.h>
+	<_Skybox2.h>
+	<_Menu.h>
+	<_Button.h>
+	<_Collision.h>
+	<_ModelLoaderMD2.h>
+	<_Obstacle.h>
+	<_Camera.h>
+	<_Timer.h>
+	<_Bullets.h>
+
