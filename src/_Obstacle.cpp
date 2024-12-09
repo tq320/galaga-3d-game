@@ -37,6 +37,7 @@ void _Obstacle::drawOb()
 {
     glPushMatrix();
     glTranslatef(pos.x, pos.y, pos.z);
+    glRotatef(clock() * 0.25, 0.5, 1.0, 0.5);
 
     glEnable(GL_TEXTURE_2D);
     glColor3f(1.0,1.0,1.0);

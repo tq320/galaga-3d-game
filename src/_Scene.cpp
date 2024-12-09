@@ -14,6 +14,7 @@
 #include<_Camera.h>
 #include<_Timer.h>
 #include<_Bullets.h>
+#include<_Sound.h>
 
 int count = 0;
 _lightSetup *myLight = new _lightSetup();
@@ -36,6 +37,7 @@ _Collision *hit = new _Collision();
 _Obstacle *obs = new _Obstacle[300];
 _Camera *cam = new _Camera();
 _Timer *sceneTime = new _Timer();
+_Sound *snds = new _Sound();
 
 _Bullets b[20];
 
@@ -93,6 +95,9 @@ GLint _Scene::initGL()
     {
         obs[i].initOb(i, "images/asteroid.jfif");
     }
+
+    snds->initSounds();
+    snds->playMusic("sounds/spacetheme.mp3");
 
     return true;
 }
@@ -188,6 +193,7 @@ GLint _Scene::drawScene()
             hitCount = 0;
             level = 1;
             sceneTime->startTime = clock();
+            snds->playSound("sounds/lose.mp3");
         }
         else if (time > 20 && level == 1){
             cam->camInit();
@@ -202,12 +208,13 @@ GLint _Scene::drawScene()
             hitCount = 0;
             level = 2;
             sceneTime->startTime = clock();
+            snds->playSound("sounds/levelchange.mp3");
         }
         else if (time > 20 && level == 2){
             cam->camInit();
             plx->parallaxInit("images/rainbow.png");
             sky->skyBoxInit();
-            sky2->skyBoxinit("images/skyst.png");
+            sky2->skyBoxinit("images/spacest3.png");
             mdl3D->initModel("models/Fighter/fighter.md2");
             for (int i = 0; i < numOfObs+5; i++)
             {
@@ -216,6 +223,7 @@ GLint _Scene::drawScene()
             hitCount = 0;
             level = 3;
             sceneTime->startTime = clock();
+            snds->playSound("sounds/levelchange.mp3");
         }
 
         cam->setUpCam();  // set up camera transformations(gluLookAt)
@@ -250,6 +258,7 @@ GLint _Scene::drawScene()
                 if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4.0))
                 {
                     obs[j].collided();
+                    snds->playSound("sounds/explosion.mp3");
                     //std::cout<< "pos y(t):" << t[j].pos.y/10;
                     //std::cout<< "   pos y(b):" << b[i].pos.y << endl;
                 }
@@ -271,6 +280,7 @@ GLint _Scene::drawScene()
                 obs[i].collided();
                 hitCount++;
                 cout << "Hit Count: " << hitCount << endl;
+                snds->playSound("sounds/playerhit.mp3");
             }
         }
 
