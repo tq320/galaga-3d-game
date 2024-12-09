@@ -395,6 +395,20 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         mouseMapping(LOWORD(lParam), HIWORD(lParam));
       //  KbMs->mouseEventDown(teaPot,mouseX,mouseY);
 
+        KbMs->mouseEventDown(newGameBtn, menuPage);
+        KbMs->mouseEventDown(resumeBtn, menuPage);
+        KbMs->mouseEventDown(creditsBtn, menuPage);
+        KbMs->mouseEventDown(helpBtn, menuPage);
+        KbMs->mouseEventDown(exitBtn, menuPage);
+        KbMs->mouseEventDown(backBtn, menuPage);
+
+        if(menuPage->currentPage == menuPage->PLAYING){
+           //Left mouse button down inputs that should be ignored
+           //during in Menus
+           KbMs->mouseEventDown(mouseX,mouseY);
+        }
+
+
 
         mouseClicks=(mouseClicks+1) % 20;
       //  b[mouseClicks].src.x = pl->plPos.x;

@@ -33,16 +33,16 @@
 		</Build>
 		<Compiler>
 			<Add option="-Wall" />
-			<Add directory="../common/include" />
+			<Add directory="../OneDrive/Desktop/FresnoState/CSCI191T-3D/common/include" />
 		</Compiler>
 		<Linker>
-			<Add library="../common/lib/libSOIL.a" />
-			<Add library="../common/lib/glut32.lib" />
+			<Add library="../OneDrive/Desktop/FresnoState/CSCI191T-3D/common/lib/glut32.lib" />
+			<Add library="../OneDrive/Desktop/FresnoState/CSCI191T-3D/common/lib/libSOIL.a" />
 			<Add library="opengl32" />
 			<Add library="glu32" />
 			<Add library="winmm" />
 			<Add library="gdi32" />
-			<Add directory="../common/lib" />
+			<Add directory="../OneDrive/Desktop/FresnoState/CSCI191T-3D/common/lib" />
 		</Linker>
 		<Unit filename="include/Anorms.h" />
 		<Unit filename="include/_2DPlayer.h" />
