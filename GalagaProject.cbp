@@ -42,6 +42,7 @@
 			<Add library="glu32" />
 			<Add library="winmm" />
 			<Add library="gdi32" />
+			<Add library="../common/lib/libirrKlang.a" />
 			<Add directory="../common/lib" />
 		</Linker>
 		<Unit filename="include/Anorms.h" />
@@ -59,6 +60,7 @@
 		<Unit filename="include/_Scene.h" />
 		<Unit filename="include/_SkyBox.h" />
 		<Unit filename="include/_Skybox2.h" />
+		<Unit filename="include/_Sound.h" />
 		<Unit filename="include/_TextureLoader.h" />
 		<Unit filename="include/_Timer.h" />
 		<Unit filename="include/_lightSetup.h" />
@@ -79,6 +81,7 @@
 		<Unit filename="src/_Scene.cpp" />
 		<Unit filename="src/_SkyBox.cpp" />
 		<Unit filename="src/_Skybox2.cpp" />
+		<Unit filename="src/_Sound.cpp" />
 		<Unit filename="src/_TextureLoader.cpp" />
 		<Unit filename="src/_Timer.cpp" />
 		<Unit filename="src/_lightSetup.cpp" />
