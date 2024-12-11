@@ -15,6 +15,7 @@
 #include<_Timer.h>
 #include<_Bullets.h>
 #include<_Sound.h>
+#include<_Particles.h>
 
 int count = 0;
 _lightSetup *myLight = new _lightSetup();
@@ -37,9 +38,19 @@ _Collision *hit = new _Collision();
 _Obstacle obs[20];
 _Camera *cam = new _Camera();
 _Timer *sceneTime = new _Timer();
+_Timer *particleTime = new _Timer();
 _Sound *snds = new _Sound();
+_Particles *p = new _Particles();
 
 _Bullets b[20];
+
+float zExplodPos = 0;
+float xExplodPos = 0;
+float yExplodPos = 0;
+bool explosion = false;
+bool firstExplosion = false;
+
+
 
 _Scene::_Scene()
 {
@@ -99,6 +110,8 @@ GLint _Scene::initGL()
 
     snds->initSounds();
     snds->playMusic("sounds/spacetheme.mp3");
+
+    p->initParticles(0,0,1000,"images/explosion.jpg");
 
     return true;
 }
@@ -180,13 +193,13 @@ GLint _Scene::drawScene()
             sceneTime->startTime = clock();
             start = true;
         }
-        /*
+
         if (hitCount>=7){
             cam->camInit();
             plx->parallaxInit("images/asteroidFloor.jfif");
             sky->skyBoxInit();
             sky2->skyBoxinit("images/asteroidst.png");
-            mdl3D->initModel("models/Fighter/fighter.md2");
+            mdl3D->initModel("models/UFO/tris.md2");
             for (int i = 0; i < numOfObs; i++)
             {
                 obs[i].initOb(i, "images/asteroid.jfif");
@@ -204,7 +217,7 @@ GLint _Scene::drawScene()
             plx->parallaxInit("images/hyperdrive.jfif");
             sky->skyBoxInit();
             sky2->skyBoxinit("images/nspacest.png");
-            mdl3D->initModel("models/Fighter/fighter.md2");
+            mdl3D->initModel("models/UFO/tris.md2");
             numOfObs=numOfObs+3;
 
             for (int i = 0; i < numOfObs; i++)
@@ -237,7 +250,7 @@ GLint _Scene::drawScene()
             plx->parallaxInit("images/rainbow.png");
             sky->skyBoxInit();
             sky2->skyBoxinit("images/spacest3.png");
-            mdl3D->initModel("models/Fighter/fighter.md2");
+            mdl3D->initModel("models/UFO/tris.md2");
             numOfObs=numOfObs+3;
             for (int i = 0; i < numOfObs; i++)
             {
@@ -265,7 +278,7 @@ GLint _Scene::drawScene()
             level = 3;
             sceneTime->startTime = clock();
             snds->playSound("sounds/levelchange.mp3");
-        }*/
+        }
 
         cam->setUpCam();  // set up camera transformations(gluLookAt)
 
@@ -297,9 +310,16 @@ GLint _Scene::drawScene()
         for (int i = 0; i < 20; i++){
             b[i].drawBullet();
             for (int j = 0; j< numOfObs; j++) {
-                if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4))
+                if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4) && b[i].live == true)
                 {
+                    zExplodPos = obs[j].pos.z;
+                    xExplodPos = obs[j].pos.x;
+                    yExplodPos = obs[j].pos.y;
                     obs[j].collided();
+                    explosion = true;
+
+                    //cout << zExplodPos << endl;
+                    glPushMatrix();
                     snds->playSound("sounds/explosion.mp3");
                     b[i].READY;
                     b[i].drawBullet();
@@ -321,6 +341,10 @@ GLint _Scene::drawScene()
 
             // collision detection
             if (hit->isCubicCollision(mdl3D->pos, obs[i].pos, 4.0)) {
+                zExplodPos = obs[i].pos.z;
+                xExplodPos = obs[i].pos.x;
+                yExplodPos = obs[i].pos.y;
+                explosion = true;
                 obs[i].playerCollision = true;
                 obs[i].collided();
                 hitCount++;
@@ -330,7 +354,32 @@ GLint _Scene::drawScene()
             }
         }
 
-        //mdl3D->actionTrigger = STAND;
+        // show particles if there is explosion
+        if (explosion && !firstExplosion){
+            particleTime->startTime = clock();
+            firstExplosion = true;
+        }
+
+        if (float(clock() - particleTime->startTime) / CLOCKS_PER_SEC < 0.3 && explosion){
+            glPushMatrix();
+            p->generateParticles(xExplodPos,yExplodPos,zExplodPos);
+            p->drawParticles();
+            p->updateParticles();
+            glPopMatrix();
+        }
+        else{
+            firstExplosion = false;
+            explosion = false;
+        }
+
+
+        // move particle positions somewhere else not on screen
+        // this is needed because the old positions will be kept otherwise
+        // and make it look like an explosion is happening in the old location
+        glPushMatrix();
+        p->generateParticles(5,5,1000);
+        p->updateParticles();
+        glPopMatrix();
 
         // track time for scene/level transition
         clock_t currTime = clock();

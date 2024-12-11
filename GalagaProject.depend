@@ -188,7 +188,7 @@
 1729120731 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_2dplayer.cpp
 	"_2DPlayer.h"
 
-1733882608 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_bullets.cpp
+1733900549 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_bullets.cpp
 	"_Bullets.h"
 
 1731989475 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_button.cpp
@@ -219,7 +219,7 @@
 1729725169 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_parallax.cpp
 	"_parallax.h"
 
-1733896777 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
+1733900904 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
 	"_Scene.h"
 	<_lightSetup.h>
 	<_kbMs.h>
@@ -235,6 +235,7 @@
 	<_Timer.h>
 	<_Bullets.h>
 	<_Sound.h>
+	<_Particles.h>
 
 1727741822 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_skybox.cpp
 	"_SkyBox.h"
@@ -465,4 +466,12 @@
 
 1731549414 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_sound.cpp
 	"_Sound.h"
+
+1733899182 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_particles.cpp
+	"_Particles.h"
+
+1733898427 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_particles.h
+	<_Common.h>
+	<_TextureLoader.h>
+	<_Timer.h>
 

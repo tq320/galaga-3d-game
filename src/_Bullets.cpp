@@ -13,7 +13,7 @@ void _Bullets::initBullet(char* fileName)
 {
     pos.x = 0;
     pos.y = 0;
-    pos.z = 0;
+    pos.z = 50;
 
     des.x = 0;
     des.y = 20;
@@ -47,7 +47,7 @@ void _Bullets::bulletAction()
         case READY:
             pos.x = 0;
             pos.y = 0;
-            pos.z = 0;
+            pos.z = 50;
             src.x = 0;
             src.y = 0;
             src.z = 0;

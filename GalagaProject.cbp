@@ -57,6 +57,7 @@
 		<Unit filename="include/_ModelLoaderMD2.h" />
 		<Unit filename="include/_Models.h" />
 		<Unit filename="include/_Obstacle.h" />
+		<Unit filename="include/_Particles.h" />
 		<Unit filename="include/_Scene.h" />
 		<Unit filename="include/_SkyBox.h" />
 		<Unit filename="include/_Skybox2.h" />
@@ -78,6 +79,7 @@
 		<Unit filename="src/_ModelLoaderMD2.cpp" />
 		<Unit filename="src/_Models.cpp" />
 		<Unit filename="src/_Obstacle.cpp" />
+		<Unit filename="src/_Particles.cpp" />
 		<Unit filename="src/_Scene.cpp" />
 		<Unit filename="src/_SkyBox.cpp" />
 		<Unit filename="src/_Skybox2.cpp" />
