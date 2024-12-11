@@ -188,7 +188,7 @@
 1729120731 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_2dplayer.cpp
 	"_2DPlayer.h"
 
-1729554485 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_bullets.cpp
+1733882608 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_bullets.cpp
 	"_Bullets.h"
 
 1731989475 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_button.cpp
@@ -197,7 +197,7 @@
 1732079767 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_camera.cpp
 	"_Camera.h"
 
-1732080614 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
+1733896609 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
 	"_KbMs.h"
 
 1730775350 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_lightsetup.cpp
@@ -206,7 +206,7 @@
 1731989475 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_menu.cpp
 	"_Menu.h"
 
-1732080431 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_modelloadermd2.cpp
+1733896773 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_modelloadermd2.cpp
 	"_ModelLoaderMD2.h"
 
 1730333130 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_models.cpp
@@ -219,7 +219,7 @@
 1729725169 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_parallax.cpp
 	"_parallax.h"
 
-1733782855 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
+1733896777 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
 	"_Scene.h"
 	<_lightSetup.h>
 	<_kbMs.h>
@@ -341,7 +341,7 @@
 1730775335 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_lightsetup.h
 	<_Common.h>
 
-1732081548 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_obstacle.h
+1733882608 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_obstacle.h
 	"_Common.h"
 	"_Timer.h"
 	"_TextureLoader.h"
@@ -359,7 +359,7 @@
 
 1726701428 c:\users\vzzn5\desktop\csci191t\common\include\soil.h
 
-1732081352 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_collision.cpp
+1733895381 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_collision.cpp
 	"_Collision.h"
 
 1731548950 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_sound.h

@@ -115,7 +115,7 @@ int _ModelLoaderMD2::ReadMD2Model(const char* filename, struct md2_model_t* mdl)
 
     for(int i =0; i<mdl->header.num_skins; i++){
         //cout<<mdl->skins[i].name<<endl;
-        myTex->loadTexture("models/fireflight/tris.jpg");
+        myTex->loadTexture("models/UFO/silver.jpg");
         mdl->tex_id = myTex->tex;
     }
      EndFrame = 39;//mdl->header.num_frames-1;
@@ -272,13 +272,12 @@ void _ModelLoaderMD2::Draw()
   curent_time = (double)glutGet (GLUT_ELAPSED_TIME) / 1000.0;
 
   /* Animate model from frames 0 to num_frames-1 */
- // interp += 10 * (curent_time - last_time);
- // Animate (0, 0, &n, &interp);
+  interp += 5 * (curent_time - last_time);
+  Animate (StartFrame, EndFrame, &n, &interp);
 
-  glScalef(0.025,0.05,0.05);
+  glScalef(0.1,0.1,0.1);
   glTranslatef (pos.x, pos.y, pos.z);
   glRotatef (-90.0f, 1.0, 0.0, 0.0);
-  glRotatef (90, 0.0, 0.0, 1.0);
   glRotatef (dirAngleZ, 0.0, 0.0, 1.0);
 
   /* Draw the model */
@@ -295,36 +294,36 @@ void _ModelLoaderMD2::actions()
     {
    case STAND:
        StartFrame= 0;
-       EndFrame= 0;
+       EndFrame= 39;
     break;
    case RUN:
-       StartFrame= 0;
-       EndFrame=  0;
+       StartFrame= 40;
+       EndFrame= 45;
     break;
 
    case JUMP:
-       StartFrame=  0;
-       EndFrame=  0;
+       StartFrame= 66;
+       EndFrame= 71;
     break;
    case ATTACK:
-       StartFrame=  0;
-       EndFrame=  0;
+       StartFrame= 46;
+       EndFrame= 63;
     break;
    case SALUTE:
-       StartFrame=  0;
-       EndFrame=  0;
+       StartFrame= 84;
+       EndFrame= 94;
     break;
    case WAVE:
-       StartFrame=  0;
-       EndFrame=  0;
+       StartFrame= 112;
+       EndFrame= 120;
     break;
    case CRSTAND:
-       StartFrame=  0;
-       EndFrame=  0;
+       StartFrame= 135;
+       EndFrame= 153;
     break;
    case DEATH:
-       StartFrame=  0;
-       EndFrame= 0;
+       StartFrame= 173;
+       EndFrame= 197;
     break;
        break;
     }

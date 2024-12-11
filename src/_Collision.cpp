@@ -49,7 +49,7 @@ bool _Collision::isHitPlane(vec2, vec2)
 bool _Collision::isCubicCollision(vec3 pl, vec3 obj, float cubeSize)
 {
     // checks if player is within obstacle boundaries
-    if (pl.x/40+2 >= obj.x-cubeSize/2.0 && pl.x/40-2 <= obj.x+cubeSize/2.0
+    if (pl.x/10+2 >= obj.x-cubeSize/2.0 && pl.x/10-2 <= obj.x+cubeSize/2.0
         && obj.z >= -cubeSize){
             return true;
         }

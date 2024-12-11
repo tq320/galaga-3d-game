@@ -75,7 +75,7 @@ GLint _Scene::initGL()
      plx->parallaxInit("images/asteroidFloor.jfif");
      sky->skyBoxInit();
      sky2->skyBoxinit("images/asteroidst.png");
-     mdl3D->initModel("models/Fighter/fighter.md2");
+     mdl3D->initModel("models/UFO/tris.md2");
 
 
     //Initializing landing menu page
@@ -180,7 +180,7 @@ GLint _Scene::drawScene()
             sceneTime->startTime = clock();
             start = true;
         }
-
+        /*
         if (hitCount>=7){
             cam->camInit();
             plx->parallaxInit("images/asteroidFloor.jfif");
@@ -265,7 +265,7 @@ GLint _Scene::drawScene()
             level = 3;
             sceneTime->startTime = clock();
             snds->playSound("sounds/levelchange.mp3");
-        }
+        }*/
 
         cam->setUpCam();  // set up camera transformations(gluLookAt)
 
@@ -291,6 +291,7 @@ GLint _Scene::drawScene()
         glPushMatrix();
        // glRotatef(90, 0, 1, 0);
         mdl3D->Draw();
+        mdl3D->actions();
         glPopMatrix();
 
         for (int i = 0; i < 20; i++){
@@ -325,15 +326,17 @@ GLint _Scene::drawScene()
                 hitCount++;
                 cout << "Hit Count: " << hitCount << endl;
                 snds->playSound("sounds/playerhit.mp3");
-
+                mdl3D->actionTrigger = mdl3D->DEATH;
             }
         }
+
+        //mdl3D->actionTrigger = STAND;
 
         // track time for scene/level transition
         clock_t currTime = clock();
         time = float(currTime - sceneTime->startTime) / CLOCKS_PER_SEC;
 
-        cam->des.x = mdl3D->pos.x / 300 * 7.5;
+        cam->des.x = mdl3D->pos.x / 150 * 15;
 
         //cout << cam->des.x << endl;
 
@@ -341,6 +344,8 @@ GLint _Scene::drawScene()
         //cout << "Count: " << count <<endl;
         //count++;
         //cout << mdl3D->pos.x << endl;
+
+
     }
 
 

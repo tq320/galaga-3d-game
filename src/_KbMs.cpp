@@ -181,22 +181,24 @@ void _KbMs::keyPress(_ModelLoaderMD2* MD2)
     case VK_LEFT:
           // MD2->actionTrigger= MD2->RUN;
            //MD2->dirAngleZ = 180; // make player face left
-           MD2->pos.x -= 15;
+           MD2->actionTrigger = MD2->RUN;
+           MD2->pos.x -= 5;
 
-           if (MD2->pos.x < -450){ // left boundary
-            MD2->pos.x = -450;
+           if (MD2->pos.x < -140){ // left boundary
+            MD2->pos.x = -140;
            }
           break;
 
      case VK_RIGHT:
           //  MD2->actionTrigger= MD2->RUN;
             //MD2->dirAngleZ = 0; // make player face right
-            glPushMatrix();
+            /*glPushMatrix();
               glRotatef (-90.0f, 1.0, 0.0, 0.0);
-              glPopMatrix();
-            MD2->pos.x += 15.0;
-            if (MD2->pos.x > 450){ // right boundary
-            MD2->pos.x = 450;
+              glPopMatrix();*/
+            MD2->actionTrigger = MD2->RUN;
+            MD2->pos.x += 5.0;
+            if (MD2->pos.x > 140){ // right boundary
+            MD2->pos.x = 140;
            }
           break;
 
@@ -213,7 +215,7 @@ void _KbMs::keyPress(_ModelLoaderMD2* MD2)
 void _KbMs::keyUp(_ModelLoaderMD2* MD2)
 {
     //MD2->dirAngleZ = 90;
-    //MD2->actionTrigger = MD2->STAND;
+    MD2->actionTrigger = MD2->STAND;
 }
 
 /***********************    Menu and Button  KbMs functions    ***************************/
