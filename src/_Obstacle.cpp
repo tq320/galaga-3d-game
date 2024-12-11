@@ -33,11 +33,16 @@ void _Obstacle::initOb(int i, char*fileName)
     //cout << fileName << endl;
 }
 
-void _Obstacle::drawOb()
+void _Obstacle::drawOb(_Menu *mp)
 {
     glPushMatrix();
     glTranslatef(pos.x, pos.y, pos.z);
-    glRotatef(clock() * 0.25, 0.5, 1.0, 0.5);
+    if(mp->currentPage == mp->PLAYING){
+        //Will only rotate if the menu pages are closed
+        rotateX = clock() * 0.25;
+
+    }
+        glRotatef(rotateX, 0.5, 1.0, 0.5);
 
     glEnable(GL_TEXTURE_2D);
     glColor3f(1.0,1.0,1.0);

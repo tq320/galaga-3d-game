@@ -4,6 +4,7 @@
 #include "_Common.h"
 #include "_Timer.h"
 #include "_TextureLoader.h"
+#include <_Menu.h>
 
 class _Obstacle
 {
@@ -15,12 +16,13 @@ class _Obstacle
         _Timer *myTime = new _Timer();
         _TextureLoader *myTex = new _TextureLoader();
         int hitCount;
+        float rotateX = 0;
         bool playerCollision;
 
         vec3 pos;
 
         void initOb(int i, char*);
-        void drawOb();
+        void drawOb(_Menu*);
         void scrollOb(bool,float);
         void collided();
         float speed;

@@ -261,7 +261,7 @@ void _ModelLoaderMD2::initModel(const char* filename)
 }
 
 
-void _ModelLoaderMD2::Draw()
+void _ModelLoaderMD2::Draw(_Menu *mp)
 {
   static int n = 0; /* The current frame */
   static float interp = 0.0;
@@ -272,8 +272,10 @@ void _ModelLoaderMD2::Draw()
   curent_time = (double)glutGet (GLUT_ELAPSED_TIME) / 1000.0;
 
   /* Animate model from frames 0 to num_frames-1 */
-  interp += 5 * (curent_time - last_time);
-  Animate (StartFrame, EndFrame, &n, &interp);
+  if(mp->currentPage == mp->PLAYING){               //Model will only animate if the menu pages are closed
+      interp += 5 * (curent_time - last_time);
+      Animate (StartFrame, EndFrame, &n, &interp);
+  }
 
   glScalef(0.1,0.1,0.1);
   glTranslatef (pos.x, pos.y, pos.z);

@@ -25,7 +25,9 @@ void _Sound::playSound(char* file)
 
 void _Sound::pauseSound(char* file)
 {
-    engine->play2D(file, true, false);
+    //engine->play2D(file, true, false);
+    engine->stopAllSounds();
+
 }
 
 int _Sound::initSounds()

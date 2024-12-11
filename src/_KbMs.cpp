@@ -220,7 +220,7 @@ void _KbMs::keyUp(_ModelLoaderMD2* MD2)
 
 /***********************    Menu and Button  KbMs functions    ***************************/
 
-void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC)
+void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC, _Sound *snds)
 {
     switch(wParam)
     {
@@ -235,12 +235,14 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC)
         break;
     case VK_ESCAPE:         //Esc Key
         if(mp->currentPage == mp->PLAYING){
+            snds->pauseSound("sounds/spacetheme.mp3");
             mp->menuInit("images/popupPage2.jpg", mp->POPUP);
             btn->btnPos.y = -0.25;
             pause = clock() - start->startTime;
             //cout << "PAUSE: " << pause <<endl;
         }
         else if(mp->currentPage == mp->POPUP){
+            snds->playMusic("sounds/spacetheme.mp3");
             mp->currentPage = mp->PLAYING;
             //cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
 
@@ -306,6 +308,7 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC)
         break;
     case 0x52:              //R Key
         if(mp->currentPage == mp->POPUP){
+            snds->playMusic("sounds/spacetheme.mp3");
             mp->currentPage = mp->PLAYING;
         }
         //cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
@@ -318,7 +321,7 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC)
 
 }
 
-void _KbMs::mouseEventDown(_Button *btn, _Menu *mp, _Timer* start)
+void _KbMs::mouseEventDown(_Button *btn, _Menu *mp, _Timer* start, _Sound *snds)
 {
     //*
 
@@ -332,11 +335,12 @@ void _KbMs::mouseEventDown(_Button *btn, _Menu *mp, _Timer* start)
         switch(btn->btnID)
         {
         case btn->RESUME:
+            snds->playMusic("sounds/spacetheme.mp3");
             mp->currentPage = mp->PLAYING;
-            cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
+            //cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
 
             start->startTime = clock() - pause;
-            cout << "Current: " << clock() << " Start2: " << start->startTime  << " Pause: " << pause << endl;
+            //cout << "Current: " << clock() << " Start2: " << start->startTime  << " Pause: " << pause << endl;
             break;
         case btn->NEWGAME:
             mp->currentPage = mp->PLAYING;
@@ -356,11 +360,12 @@ void _KbMs::mouseEventDown(_Button *btn, _Menu *mp, _Timer* start)
             break;
         case btn->BACK:
             if(mp->currentPage == mp->POPUP){
+                snds->playMusic("sounds/spacetheme.mp3");
                 mp->currentPage = mp->PLAYING;
-                cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
+                //cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
 
                 start->startTime = clock() - pause;
-                cout << "Current: " << clock() << " Start2: " << start->startTime  << " Pause: " << pause << endl;
+                //cout << "Current: " << clock() << " Start2: " << start->startTime  << " Pause: " << pause << endl;
             }
             else if(mp->previousPage == mp->MENU)
                 mp->menuInit("images/menuPage.jpeg", mp->MENU);

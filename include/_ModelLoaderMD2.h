@@ -3,6 +3,7 @@
 
 #include <_Common.h>
 #include <_TextureLoader.h>
+#include <_Menu.h>
 
 
 /* Vector */
@@ -120,7 +121,7 @@ class _ModelLoaderMD2
           void RenderFrameItpWithGLCmds (int n, float interp, const struct md2_model_t *mdl);
           void Animate (int start, int end, int *frame, float *interp);
           void initModel(const char *filename);
-          void Draw();
+          void Draw(_Menu*);
           void FreeModel (struct md2_model_t *mdl);
           void actions();
 

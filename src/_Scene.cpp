@@ -130,53 +130,54 @@ GLint _Scene::drawScene()
 
     menuPage->endGame?kill=true:kill=false;
 
-    //This section will draw the game when game is paused or playing
+    //This section will draw the game when game is paused
     //*
     if(menuPage->currentPage == menuPage->POPUP){
         glPushMatrix();
-        cam->setUpCam();  // set up camera transformations(gluLookAt)
+            cam->setUpCam();  // set up camera transformations(gluLookAt)
 
-        glPushMatrix();
-
-        // reposition parallax and rotate to appear as road
-        glTranslatef(0, -10, 0);
-        glRotatef(90.5, 1, 0, 0);
-        glRotatef(90, 0, 0, 1);
-        glScalef(60, 15, 1.0);
-
-        // apply parallax to scroll towards player and draw parallax
-        plx->parallaxScroll(false, "left", 0.05);
-        plx->parallaxDraw(screenWidth, screenHeight);
-        glPopMatrix();  // End parallax transformations
-
-        // draw skybox
-        glPushMatrix();
-        sky2->skyBoxDraw();
-        glPopMatrix();
-
-        // draw/load 3D Model
-        glPushMatrix();
-       // glRotatef(90, 0, 1, 0);
-        mdl3D->Draw();
-        glPopMatrix();
-
-        // draw obstacles
-        for (int i = 0; i < numOfObs; i++) {
             glPushMatrix();
-            obs[i].drawOb();   // draw obstacle in random position
-            obs[i].scrollOb(false, 2);  // make obstacle go towards player
+
+            // reposition parallax and rotate to appear as road
+            glTranslatef(0, -10, 0);
+            glRotatef(90.5, 1, 0, 0);
+            glRotatef(90, 0, 0, 1);
+            glScalef(60, 15, 1.0);
+
+            // apply parallax to scroll towards player and draw parallax
+            //plx->parallaxScroll(false, "left", 0.05);
+            plx->parallaxDraw(screenWidth, screenHeight);
+            glPopMatrix();  // End parallax transformations
+
+            // draw skybox
+            glPushMatrix();
+            sky2->skyBoxDraw();
             glPopMatrix();
 
-            // collision detection
-            if (hit->isCubicCollision(mdl3D->pos, obs[i].pos, 4.0)) {
-                obs[i].playerCollision = true;
-                obs[i].collided();
-                hitCount++;
-                cout << "Hit Count: " << hitCount << endl;
-            }
-        }
-        glPopMatrix();
+            // draw/load 3D Model
+            glPushMatrix();
+            mdl3D->Draw(menuPage);
+            glPopMatrix();
 
+            for (int i = 0; i < 20; i++){
+                b[i].drawBullet();
+            }
+
+            // draw obstacles
+            for (int i = 0; i < numOfObs; i++) {
+                glPushMatrix();
+                obs[i].drawOb(menuPage);   // draw obstacle in random position
+                glPopMatrix();
+            }
+
+            // show particles if there is explosion
+                glPushMatrix();
+                //p->generateParticles(xExplodPos,yExplodPos,zExplodPos);
+                p->drawParticles();
+                //p->updateParticles();
+                glPopMatrix();
+
+        glPopMatrix();
     }
     //*/
 
@@ -186,7 +187,7 @@ GLint _Scene::drawScene()
             if(menuPage->currentPage == menuPage->POPUP){
                 //Moves and scales down Pause/popup menu that appears in-game
                 glTranslatef(0.0,0.3, 0.0);
-                glScalef(0.7,0.7,1.1);
+                glScalef(0.1,0.1,1.1);
             }
             else{
                 //Default scale of menus
@@ -381,7 +382,7 @@ GLint _Scene::drawScene()
         // draw/load 3D Model
         glPushMatrix();
        // glRotatef(90, 0, 1, 0);
-        mdl3D->Draw();
+        mdl3D->Draw(menuPage);
         mdl3D->actions();
         glPopMatrix();
 
@@ -413,7 +414,7 @@ GLint _Scene::drawScene()
         // draw obstacles
         for (int i = 0; i < numOfObs; i++) {
             glPushMatrix();
-            obs[i].drawOb();   // draw obstacle in random position
+            obs[i].drawOb(menuPage);   // draw obstacle in random position
             obs[i].scrollOb(true, obs[i].speed);  // make obstacle go towards player
             glPopMatrix();
 
@@ -562,6 +563,8 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     case WM_KEYDOWN:
          KbMs->wParam = wParam;
          if(menuPage->currentPage == menuPage->PLAYING){
+            //Place key down inputs that should
+            //be ignored while in Menus
              KbMs->moveBck(plx,0.0005);
              //KbMs->keyPress(sky);
              //KbMs->keyPress(sky2);
@@ -574,8 +577,15 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     case WM_KEYUP:
          KbMs->wParam = wParam;
          KbMs->keyUp();
-         KbMs->keyUp(menuPage, exitBtn, sceneTime, hitCount);
-         KbMs->keyUp(mdl3D);
+         KbMs->keyUp(menuPage, exitBtn, sceneTime, hitCount, snds);
+
+
+         if(menuPage->currentPage == menuPage->PLAYING){
+            //Place key up inputs that should
+            //be ignored while in Menus
+             KbMs->keyUp(mdl3D);
+         }
+
          break;
 
  case WM_LBUTTONDOWN:
@@ -584,16 +594,16 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         mouseMapping(LOWORD(lParam), HIWORD(lParam));
       //  KbMs->mouseEventDown(teaPot,mouseX,mouseY);?
         //*
-        KbMs->mouseEventDown(newGameBtn, menuPage, sceneTime);
-        KbMs->mouseEventDown(resumeBtn, menuPage, sceneTime);
-        KbMs->mouseEventDown(creditsBtn, menuPage, sceneTime);
-        KbMs->mouseEventDown(helpBtn, menuPage, sceneTime);
-        KbMs->mouseEventDown(exitBtn, menuPage, sceneTime);
-        KbMs->mouseEventDown(backBtn, menuPage, sceneTime);
+        KbMs->mouseEventDown(newGameBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(resumeBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(creditsBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(helpBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(exitBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(backBtn, menuPage, sceneTime, snds);
 
         if(menuPage->currentPage == menuPage->PLAYING){
-           //Left mouse button down inputs that should be ignored
-           //during in Menus
+           //Left mouse button down inputs that should
+           //be ignored while in Menus
            KbMs->mouseEventDown(mouseX,mouseY);
 
            mouseClicks=(mouseClicks+1) % 20;
@@ -627,20 +637,46 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         break;
     case WM_RBUTTONDOWN:
          KbMs->wParam = wParam;
-         KbMs->mouseEventDown(LOWORD(lParam),HIWORD(lParam));
+         if(menuPage->currentPage == menuPage->PLAYING){
+            //Place mouse right button down inputs
+            //that should be ignored while in Menus
+
+             KbMs->mouseEventDown(LOWORD(lParam),HIWORD(lParam));
+         }
          break;
 
     case WM_LBUTTONUP:
+        if(menuPage->currentPage == menuPage->PLAYING){
+            //Place mouse left button up inputs
+            //that should be ignored while in Menus
+        }
     case WM_RBUTTONUP:
+        if(menuPage->currentPage == menuPage->PLAYING){
+            //Place mouse right button up inputs
+            //that should be ignored while in Menus
+        }
     case WM_MBUTTONUP:
-        KbMs->mouseEventUp();
+        if(menuPage->currentPage == menuPage->PLAYING){
+            //Place mouse middle button up inputs
+            //that should be ignored while in Menus
+            KbMs->mouseEventUp();
+        }
         break;
 
     case WM_MOUSEMOVE:
         mouseMapping(LOWORD(lParam), HIWORD(lParam));
         KbMs->wParam = wParam;
+
+        if(menuPage->currentPage == menuPage->PLAYING){
+            //Place mouse movement inputs
+            //that should be ignored while in Menus
+        }
         break;
     case WM_MOUSEWHEEL:
+        if(menuPage->currentPage == menuPage->PLAYING){
+            //Place mouse wheel inputs
+            //that should be ignored while in Menus
+        }
 
        break;
     }
