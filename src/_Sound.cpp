@@ -18,9 +18,9 @@ void _Sound::playMusic(char* file)
 
 void _Sound::playSound(char* file)
 {
-    if(!engine->isCurrentlyPlaying(file)){
+    //if(!engine->isCurrentlyPlaying(file)){
         engine->play2D(file, false, false);
-    }
+    //}
 }
 
 void _Sound::pauseSound(char* file)

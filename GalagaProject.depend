@@ -188,7 +188,7 @@
 1729120731 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_2dplayer.cpp
 	"_2DPlayer.h"
 
-1733900549 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_bullets.cpp
+1733955995 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_bullets.cpp
 	"_Bullets.h"
 
 1731989475 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_button.cpp
@@ -197,29 +197,29 @@
 1732079767 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_camera.cpp
 	"_Camera.h"
 
-1733896609 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
+1733943379 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
 	"_KbMs.h"
 
 1730775350 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_lightsetup.cpp
 	"_lightSetup.h"
 
-1731989475 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_menu.cpp
+1733943379 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_menu.cpp
 	"_Menu.h"
 
-1733896773 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_modelloadermd2.cpp
+1733943379 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_modelloadermd2.cpp
 	"_ModelLoaderMD2.h"
 
 1730333130 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_models.cpp
 	"_Models.h"
 
-1733782174 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_obstacle.cpp
+1733943379 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_obstacle.cpp
 	"_Obstacle.h"
 	"_TextureLoader.h"
 
 1729725169 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_parallax.cpp
 	"_parallax.h"
 
-1733900904 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
+1733955938 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
 	"_Scene.h"
 	<_lightSetup.h>
 	<_kbMs.h>
@@ -229,6 +229,7 @@
 	<_Menu.h>
 	<_Button.h>
 	<_Collision.h>
+	<_Fonts.h>
 	<_ModelLoaderMD2.h>
 	<_Obstacle.h>
 	<_Camera.h>
@@ -265,7 +266,7 @@
 	<time.h>
 	<cmath>
 
-1732083847 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_scene.h
+1733943379 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_scene.h
 	<_Common.h>
 
 1728517284 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_2dplayer.h
@@ -280,7 +281,7 @@
 1727307400 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_timer.h
 	<_Common.h>
 
-1729554465 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_bullets.h
+1733956011 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_bullets.h
 	<_Common.h>
 	<_TextureLoader.h>
 	<_Timer.h>
@@ -296,7 +297,7 @@
 1730942193 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_camera.h
 	<_Common.h>
 
-1731989475 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_kbms.h
+1733943379 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_kbms.h
 	<_Common.h>
 	<_Models.h>
 	<_parallax.h>
@@ -308,6 +309,8 @@
 	<_Menu.h>
 	<_Button.h>
 	<_Collision.h>
+	<_Timer.h>
+	<_Sound.h>
 
 1730332928 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_models.h
 	<_Common.h>
@@ -328,24 +331,26 @@
 	<_TextureLoader.h>
 	<_Timer.h>
 
-1732079511 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_modelloadermd2.h
+1733943379 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_modelloadermd2.h
 	<_Common.h>
 	<_TextureLoader.h>
+	<_Menu.h>
 	"Anorms.h"
 
 1730769372 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\anorms.h
 
-1731989475 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_menu.h
+1733943379 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_menu.h
 	<_Common.h>
 	<_TextureLoader.h>
 
 1730775335 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_lightsetup.h
 	<_Common.h>
 
-1733882608 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_obstacle.h
+1733943379 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_obstacle.h
 	"_Common.h"
 	"_Timer.h"
 	"_TextureLoader.h"
+	<_Menu.h>
 
 1730941913 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_t.h
 
@@ -489,7 +494,7 @@
 	"ik_IRefCounted.h"
 	"ik_ISoundSource.h"
 
-1731549414 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_sound.cpp
+1733955557 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_sound.cpp
 	"_Sound.h"
 
 1733899182 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_particles.cpp
@@ -782,4 +787,10 @@
 
 1733901602 source:c:\users\billy\3d_galaga\src\_particles.cpp
 	"_Particles.h"
+
+1733943379 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_fonts.cpp
+	"_Fonts.h"
+
+1733943379 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_fonts.h
+	<_Common.h>
 
