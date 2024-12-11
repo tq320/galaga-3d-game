@@ -607,9 +607,9 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
             if(wParam == VK_SPACE){
 
                mouseClicks=(mouseClicks+1) % 20;
-               // b[mouseClicks].src.x = pl->plPos.x;
-               // b[mouseClicks].src.y = pl->plPos.y;
-               // b[mouseClicks].src.z = pl->plPos.z;
+                b[mouseClicks].src.x = mdl3D->pos.x/150 * 15;
+                b[mouseClicks].src.y = mdl3D->pos.y/150 * 15;
+                b[mouseClicks].src.z = mdl3D->pos.z/150 * 15;
 
                 b[mouseClicks].des.x = mouseX;
                 b[mouseClicks].des.y = mouseY;
