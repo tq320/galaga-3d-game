@@ -280,7 +280,8 @@ void _ModelLoaderMD2::Draw(_Menu *mp)
   glScalef(0.1,0.1,0.1);
   glTranslatef (pos.x, pos.y, pos.z);
   glRotatef (-90.0f, 1.0, 0.0, 0.0);
-  glRotatef (dirAngleZ, 0.0, 0.0, 1.0);
+  glRotatef(dirAngleZ, 0.0, 1.0, 0.0);
+  glRotatef (90.0, 0.0, 0.0, 1.0);
 
   /* Draw the model */
   // RenderFrame (n, &md2file);

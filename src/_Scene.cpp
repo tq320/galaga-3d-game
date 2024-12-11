@@ -261,12 +261,37 @@ GLint _Scene::drawScene()
         }
         //Fonts
         glPushMatrix();
+            glDisable(GL_LIGHTING);
+            glDisable(GL_TEXTURE_2D);
+
             hp = "HEALTH: " + to_string(7-hitCount);
             lv = "LEVEL:  " + to_string(level);
             tm = "TIME: " + to_string(time);
+
+            /*
+            for (int i = 0; i < numOfObs; i++) {
+                if(!obs[i].playerCollision)
+                    glDisable(GL_TEXTURE_2D);
+                else
+                    glEnable(GL_TEXTURE_2D);
+            }
+            //*/
+
+            if(hitCount < 3)
+                glColor3f(0, 1, 0);
+            else if(hitCount < 5)
+                glColor3f(1, 1, 0);
+            else
+                glColor3f(1,0,0);
             ft->GlutFonts(-3, 1.8, GLUT_BITMAP_TIMES_ROMAN_24, hp.c_str());
+
+            //glDisable(GL_TEXTURE_2D);
+            glColor3f(0,1,0);
             ft->GlutFonts(-3, 1.5, GLUT_BITMAP_TIMES_ROMAN_24, lv.c_str());
             ft->GlutFonts(-3, 1.2, GLUT_BITMAP_TIMES_ROMAN_24, tm.c_str());
+
+            glEnable(GL_TEXTURE_2D);
+            glEnable(GL_LIGHTING);
         glPopMatrix();
         //End of Fonts
 
@@ -381,7 +406,7 @@ GLint _Scene::drawScene()
 
         // draw/load 3D Model
         glPushMatrix();
-       // glRotatef(90, 0, 1, 0);
+        //glRotatef(mdl3D->dirAngleZ, 0, 0, 1);
         mdl3D->Draw(menuPage);
         mdl3D->actions();
         glPopMatrix();
@@ -427,7 +452,7 @@ GLint _Scene::drawScene()
                 obs[i].playerCollision = true;
                 obs[i].collided();
                 hitCount++;
-                cout << "Hit Count: " << hitCount << endl;
+                //cout << "Hit Count: " << hitCount << endl;
                 snds->playSound("sounds/playerhit.mp3");
                 mdl3D->actionTrigger = mdl3D->DEATH;
             }
@@ -569,6 +594,26 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
              //KbMs->keyPress(sky);
              //KbMs->keyPress(sky2);
              KbMs->keyPress(mdl3D);
+
+
+            if(wParam == VK_SPACE){
+
+               mouseClicks=(mouseClicks+1) % 20;
+               // b[mouseClicks].src.x = pl->plPos.x;
+               // b[mouseClicks].src.y = pl->plPos.y;
+               // b[mouseClicks].src.z = pl->plPos.z;
+
+                b[mouseClicks].des.x = mouseX;
+                b[mouseClicks].des.y = mouseY;
+                b[mouseClicks].des.z = mouseZ;
+
+                b[mouseClicks].t = 0;
+                b[mouseClicks].actionTrigger=b[mouseClicks].SHOOT;
+                b[mouseClicks].live = true;
+                mouseClicks++;
+               // snds->playSound("sounds/epic-song.mp3");
+              //  mdl3DW->actionTrigger = mdl3DW->ATTACK;
+            }
          }
 
 

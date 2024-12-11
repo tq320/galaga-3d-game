@@ -187,6 +187,7 @@ void _KbMs::keyPress(_ModelLoaderMD2* MD2)
            if (MD2->pos.x < -140){ // left boundary
             MD2->pos.x = -140;
            }
+            MD2->dirAngleZ = -30;
           break;
 
      case VK_RIGHT:
@@ -200,6 +201,7 @@ void _KbMs::keyPress(_ModelLoaderMD2* MD2)
             if (MD2->pos.x > 140){ // right boundary
             MD2->pos.x = 140;
            }
+           MD2->dirAngleZ = 30;
           break;
 
           //todo
@@ -209,12 +211,30 @@ void _KbMs::keyPress(_ModelLoaderMD2* MD2)
            // MD2->actionTrigger= MD2->RUN;
           break;
 
+     case 0x41:      //A Key
+        MD2->actionTrigger = MD2->RUN;
+        MD2->pos.x -= 5;
+
+        if (MD2->pos.x < -140){ // left boundary
+            MD2->pos.x = -140;
+        }
+        MD2->dirAngleZ = -30;
+        break;
+     case 0x44:     //D Key
+        MD2->actionTrigger = MD2->RUN;
+        MD2->pos.x += 5.0;
+        if (MD2->pos.x > 140){ // right boundary
+            MD2->pos.x = 140;
+        }
+        MD2->dirAngleZ = 30;
+        break;
+
     }
 }
 
 void _KbMs::keyUp(_ModelLoaderMD2* MD2)
 {
-    //MD2->dirAngleZ = 90;
+    MD2->dirAngleZ = 0;
     MD2->actionTrigger = MD2->STAND;
 }
 
