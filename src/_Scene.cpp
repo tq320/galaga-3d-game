@@ -187,7 +187,7 @@ GLint _Scene::drawScene()
             if(menuPage->currentPage == menuPage->POPUP){
                 //Moves and scales down Pause/popup menu that appears in-game
                 glTranslatef(0.0,0.3, 0.0);
-                glScalef(0.1,0.1,1.1);
+                glScalef(0.7,0.7,1.1);
             }
             else{
                 //Default scale of menus
