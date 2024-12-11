@@ -18,26 +18,7 @@ void _Menu::menuInit(char* fileName, int page)
 {
     menuTex->loadTexture(fileName);
     currentPage = page;
-    /*
-    switch(page)
-    {
-    case LANDING:
 
-        break;
-    case MENU:
-        break;
-    case HELP:
-        break;
-    case CREDITS:
-        break;
-    case POPUP:
-        break;
-    case PLAYING:
-        break;
-    case CONFIRMATION:
-        break;
-    }
-    */
 }
 
 void _Menu::menuDraw(float width, float height)

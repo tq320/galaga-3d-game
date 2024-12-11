@@ -376,7 +376,7 @@
 	<time.h>
 	<cmath>
 
-1732145773 c:\users\billy\3d_galaga\include\_scene.h
+1733881222 c:\users\billy\3d_galaga\include\_scene.h
 	<_Common.h>
 
 1732145773 source:c:\users\billy\3d_galaga\src\_2dplayer.cpp
@@ -422,10 +422,10 @@
 1732145773 source:c:\users\billy\3d_galaga\src\_collision.cpp
 	"_Collision.h"
 
-1732145773 source:c:\users\billy\3d_galaga\src\_kbms.cpp
+1733883844 source:c:\users\billy\3d_galaga\src\_kbms.cpp
 	"_KbMs.h"
 
-1732145773 c:\users\billy\3d_galaga\include\_kbms.h
+1733883473 c:\users\billy\3d_galaga\include\_kbms.h
 	<_Common.h>
 	<_Models.h>
 	<_parallax.h>
@@ -437,6 +437,7 @@
 	<_Menu.h>
 	<_Button.h>
 	<_Collision.h>
+	<_Timer.h>
 
 1732145773 c:\users\billy\3d_galaga\include\_models.h
 	<_Common.h>
@@ -464,7 +465,7 @@
 
 1732145773 c:\users\billy\3d_galaga\include\anorms.h
 
-1732145773 c:\users\billy\3d_galaga\include\_menu.h
+1733872365 c:\users\billy\3d_galaga\include\_menu.h
 	<_Common.h>
 	<_TextureLoader.h>
 
@@ -474,7 +475,7 @@
 1732145773 c:\users\billy\3d_galaga\include\_lightsetup.h
 	<_Common.h>
 
-1732145773 source:c:\users\billy\3d_galaga\src\_menu.cpp
+1733780475 source:c:\users\billy\3d_galaga\src\_menu.cpp
 	"_Menu.h"
 
 1732145773 source:c:\users\billy\3d_galaga\src\_modelloadermd2.cpp
@@ -495,7 +496,7 @@
 1732145773 source:c:\users\billy\3d_galaga\src\_parallax.cpp
 	"_parallax.h"
 
-1732145773 source:c:\users\billy\3d_galaga\src\_scene.cpp
+1733882833 source:c:\users\billy\3d_galaga\src\_scene.cpp
 	"_Scene.h"
 	<_lightSetup.h>
 	<_kbMs.h>
@@ -505,6 +506,7 @@
 	<_Menu.h>
 	<_Button.h>
 	<_Collision.h>
+	<_Fonts.h>
 	<_ModelLoaderMD2.h>
 	<_Obstacle.h>
 	<_Camera.h>
@@ -540,4 +542,10 @@
 	<GL/glu.h>
 
 1726701557 c:\users\billy\onedrive\desktop\fresnostate\csci191t-3d\common\include\soil.h
+
+1733880630 source:c:\users\billy\3d_galaga\src\_fonts.cpp
+	"_Fonts.h"
+
+1733880876 c:\users\billy\3d_galaga\include\_fonts.h
+	<_Common.h>
 

@@ -15,7 +15,7 @@ class _Menu
         float xMin, xMax, yMin, yMax;
         bool endGame;
 
-        enum{LANDING, MENU, HELP, CREDITS, POPUP, PLAYING, CONFIRMATION};
+        enum{LANDING, MENU, HELP, CREDITS, POPUP, PLAYING, CONFIRMATION, VICTORY, DEFEAT};
         int currentPage;
         int previousPage;
 

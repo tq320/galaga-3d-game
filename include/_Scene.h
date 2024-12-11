@@ -20,6 +20,10 @@ class _Scene
         int hitCount;
         int level;
 
+        string hp = "HEALTH: ";
+        string lv = "LEVEL: ";
+        string tm = "TIME: ";
+
         int winMsg(HWND,UINT,WPARAM,LPARAM);
         WPARAM wParam;
 

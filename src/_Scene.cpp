@@ -8,6 +8,7 @@
 #include<_Menu.h>
 #include<_Button.h>
 #include<_Collision.h>
+#include<_Fonts.h>
 
 #include<_ModelLoaderMD2.h>
 #include<_Obstacle.h>
@@ -38,6 +39,7 @@ _Camera *cam = new _Camera();
 _Timer *sceneTime = new _Timer();
 
 _Bullets b[20];
+_Fonts *ft = new _Fonts();
 
 _Scene::_Scene()
 {
@@ -47,6 +49,7 @@ _Scene::_Scene()
     hitCount = 0;
     numOfObs = 10;
     level = 1;
+    hp = "HEALTH: 7";
 }
 
 _Scene::~_Scene()
@@ -85,7 +88,7 @@ GLint _Scene::initGL()
     helpBtn->buttonInit("images/MenuButtonHelp.png", helpBtn->HELP, 0.0, 0.25, -2.0);
     creditsBtn->buttonInit("images/MenuButtonCredits.png", creditsBtn->CREDITS, 0.0, -0.25, -2.0);
     exitBtn->buttonInit("images/MenuButtonExitE.png", exitBtn->EXIT, 0.0, -0.75, -2.0);
-    backBtn->buttonInit("images/MenuButtonBack.png", backBtn->BACK, -1.5, 1.1, -2.0);
+    backBtn->buttonInit("images/MenuButtonBack2.png", backBtn->BACK, -1.5, 1.1, -2.0);
 
 
     // initialize obstacles
@@ -93,6 +96,9 @@ GLint _Scene::initGL()
     {
         obs[i].initOb(i, "images/asteroid.jfif");
     }
+
+    //Initializing Fonts
+    ft->makeRasterFont();
 
     return true;
 }
@@ -106,11 +112,68 @@ GLint _Scene::drawScene()
 
     menuPage->endGame?kill=true:kill=false;
 
+    //This section will draw the game when game is paused or playing
+    //*
+    if(menuPage->currentPage == menuPage->POPUP || menuPage->currentPage == menuPage->PLAYING){
+        glPushMatrix();
+        cam->setUpCam();  // set up camera transformations(gluLookAt)
+
+        glPushMatrix();
+
+        // reposition parallax and rotate to appear as road
+        glTranslatef(0, -10, 0);
+        glRotatef(90.5, 1, 0, 0);
+        glRotatef(90, 0, 0, 1);
+        glScalef(60, 15, 1.0);
+
+        // apply parallax to scroll towards player and draw parallax
+        plx->parallaxScroll(false, "left", 0.05);
+        plx->parallaxDraw(screenWidth, screenHeight);
+        glPopMatrix();  // End parallax transformations
+
+        // draw skybox
+        glPushMatrix();
+        sky2->skyBoxDraw();
+        glPopMatrix();
+
+        // draw/load 3D Model
+        glPushMatrix();
+       // glRotatef(90, 0, 1, 0);
+        mdl3D->Draw();
+        glPopMatrix();
+
+        // draw obstacles
+        for (int i = 0; i < numOfObs; i++) {
+            glPushMatrix();
+            obs[i].drawOb();   // draw obstacle in random position
+            obs[i].scrollOb(false, 2);  // make obstacle go towards player
+            glPopMatrix();
+
+            // collision detection
+            if (hit->isCubicCollision(mdl3D->pos, obs[i].pos, 4.0)) {
+                obs[i].playerCollision = true;
+                obs[i].collided();
+                hitCount++;
+                cout << "Hit Count: " << hitCount << endl;
+            }
+        }
+        glPopMatrix();
+
+    }
+    //*/
 
     // Drawing the Menu Pages
     if(menuPage->currentPage != menuPage->PLAYING){
         glPushMatrix();
-            glScalef(1.3, 1.3, 1.0);
+            if(menuPage->currentPage == menuPage->POPUP){
+                //Moves and scales down Pause/popup menu that appears in-game
+                glTranslatef(0.0,0.3, 0.0);
+                glScalef(0.7,0.7,1.1);
+            }
+            else{
+                //Default scale of menus
+                glScalef(1.3, 1.3, 1.0);
+            }
             menuPage->menuDraw(screenWidth, screenHeight);
         glPopMatrix();
 
@@ -119,6 +182,7 @@ GLint _Scene::drawScene()
             if(menuPage->currentPage != menuPage->PLAYING &&
                (menuPage->currentPage == menuPage->MENU ||
                 menuPage->currentPage == menuPage->POPUP)){
+                //New Game or Resume Button
                 glPushMatrix();
                     if(menuPage->currentPage == menuPage->MENU){
                         hit->isRadialCollision(newGameBtn->btnPos, mousePos, 0.01, 0.01, 0.1)?
@@ -131,11 +195,13 @@ GLint _Scene::drawScene()
                         resumeBtn->drawButton();
                     }
                 glPopMatrix();
+                //Help Button
                 glPushMatrix();
                     hit->isRadialCollision(helpBtn->btnPos, mousePos, 0.01, 0.01, 0.1)?
                     helpBtn->hovered=true:helpBtn->hovered=false;
                     helpBtn->drawButton();
                 glPopMatrix();
+                //Credit Button
                 glPushMatrix();
                 if(menuPage->currentPage != menuPage->POPUP){
                         hit->isRadialCollision(creditsBtn->btnPos, mousePos, 0.01, 0.01, 0.1)?
@@ -143,7 +209,7 @@ GLint _Scene::drawScene()
                         creditsBtn->drawButton();
                 }
                 glPopMatrix();
-                //
+                //Exit Button
                 glPushMatrix();
                     hit->isRadialCollision(exitBtn->btnPos, mousePos, 0.01, 0.01, 0.1)?
                     exitBtn->hovered=true:exitBtn->hovered=false;
@@ -174,6 +240,16 @@ GLint _Scene::drawScene()
             sceneTime->startTime = clock();
             start = true;
         }
+        //Fonts
+        glPushMatrix();
+            hp = "HEALTH: " + to_string(7-hitCount);
+            lv = "LEVEL:  " + to_string(level);
+            tm = "TIME: " + to_string(time);
+            ft->GlutFonts(-3, 1.8, GLUT_BITMAP_TIMES_ROMAN_24, hp.c_str());
+            ft->GlutFonts(-3, 1.5, GLUT_BITMAP_TIMES_ROMAN_24, lv.c_str());
+            ft->GlutFonts(-3, 1.2, GLUT_BITMAP_TIMES_ROMAN_24, tm.c_str());
+        glPopMatrix();
+        //End of Fonts
 
         if (hitCount>=7){
             cam->camInit();
@@ -374,10 +450,12 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     {
     case WM_KEYDOWN:
          KbMs->wParam = wParam;
-         KbMs->moveBck(plx,0.0005);
-         //KbMs->keyPress(sky);
-         //KbMs->keyPress(sky2);
-         KbMs->keyPress(mdl3D);
+         if(menuPage->currentPage == menuPage->PLAYING){
+             KbMs->moveBck(plx,0.0005);
+             //KbMs->keyPress(sky);
+             //KbMs->keyPress(sky2);
+             KbMs->keyPress(mdl3D);
+         }
 
 
          break;
@@ -385,7 +463,7 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     case WM_KEYUP:
          KbMs->wParam = wParam;
          KbMs->keyUp();
-         KbMs->keyUp(menuPage, exitBtn);
+         KbMs->keyUp(menuPage, exitBtn, sceneTime);
          KbMs->keyUp(mdl3D);
          break;
 
@@ -393,38 +471,41 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         //KbMs->mouseEventDown(teaPot, LOWORD(lParam), HIWORD(lParam));
 
         mouseMapping(LOWORD(lParam), HIWORD(lParam));
-      //  KbMs->mouseEventDown(teaPot,mouseX,mouseY);
-
-        KbMs->mouseEventDown(newGameBtn, menuPage);
-        KbMs->mouseEventDown(resumeBtn, menuPage);
-        KbMs->mouseEventDown(creditsBtn, menuPage);
-        KbMs->mouseEventDown(helpBtn, menuPage);
-        KbMs->mouseEventDown(exitBtn, menuPage);
-        KbMs->mouseEventDown(backBtn, menuPage);
+      //  KbMs->mouseEventDown(teaPot,mouseX,mouseY);?
+        //*
+        KbMs->mouseEventDown(newGameBtn, menuPage, sceneTime);
+        KbMs->mouseEventDown(resumeBtn, menuPage, sceneTime);
+        KbMs->mouseEventDown(creditsBtn, menuPage, sceneTime);
+        KbMs->mouseEventDown(helpBtn, menuPage, sceneTime);
+        KbMs->mouseEventDown(exitBtn, menuPage, sceneTime);
+        KbMs->mouseEventDown(backBtn, menuPage, sceneTime);
 
         if(menuPage->currentPage == menuPage->PLAYING){
            //Left mouse button down inputs that should be ignored
            //during in Menus
            KbMs->mouseEventDown(mouseX,mouseY);
+
+           mouseClicks=(mouseClicks+1) % 20;
+           // b[mouseClicks].src.x = pl->plPos.x;
+           // b[mouseClicks].src.y = pl->plPos.y;
+           // b[mouseClicks].src.z = pl->plPos.z;
+
+            b[mouseClicks].des.x = mouseX;
+            b[mouseClicks].des.y = mouseY;
+            b[mouseClicks].des.z = mouseZ;
+
+            b[mouseClicks].t = 0;
+            b[mouseClicks].actionTrigger=b[mouseClicks].SHOOT;
+            b[mouseClicks].live = true;
+            mouseClicks++;
+           // snds->playSound("sounds/epic-song.mp3");
+          //  mdl3DW->actionTrigger = mdl3DW->ATTACK;
         }
+        //*/
 
 
 
-        mouseClicks=(mouseClicks+1) % 20;
-      //  b[mouseClicks].src.x = pl->plPos.x;
-       // b[mouseClicks].src.y = pl->plPos.y;
-       // b[mouseClicks].src.z = pl->plPos.z;
 
-        b[mouseClicks].des.x = mouseX;
-        b[mouseClicks].des.y = mouseY;
-        b[mouseClicks].des.z = mouseZ;
-
-        b[mouseClicks].t = 0;
-        b[mouseClicks].actionTrigger=b[mouseClicks].SHOOT;
-        b[mouseClicks].live = true;
-        mouseClicks++;
-       // snds->playSound("sounds/epic-song.mp3");
-      //  mdl3DW->actionTrigger = mdl3DW->ATTACK;
 
         /*
         // rotate camera around selected objects
