@@ -85,7 +85,7 @@ GLint _Scene::initGL()
 
      cam->camInit();
 
-     plx->parallaxInit("images/asteroidFloor.jfif");
+     plx->parallaxInit("images/dots.png");
      sky->skyBoxInit();
      sky2->skyBoxinit("images/asteroidst.png");
      mdl3D->initModel("models/UFO/tris.md2");
@@ -297,7 +297,7 @@ GLint _Scene::drawScene()
 
         if (hitCount>=7){
             cam->camInit();
-            plx->parallaxInit("images/asteroidFloor.jfif");
+            plx->parallaxInit("images/dots.png");
             sky->skyBoxInit();
             sky2->skyBoxinit("images/asteroidst.png");
             mdl3D->initModel("models/UFO/tris.md2");
@@ -315,7 +315,7 @@ GLint _Scene::drawScene()
 
         else if (time > 20 && level == 1){
             cam->camInit();
-            plx->parallaxInit("images/hyperdrive.jfif");
+            plx->parallaxInit("images/lightspace.png");
             sky->skyBoxInit();
             sky2->skyBoxinit("images/nspacest.png");
             mdl3D->initModel("models/UFO/tris.md2");
@@ -382,6 +382,7 @@ GLint _Scene::drawScene()
         }
         else if(time > 20 && level == 3){
             menuPage->menuInit("images/victoryPage.png", menuPage->VICTORY);
+            snds->playSound("sounds/win3.mp3");
         }
 
         cam->setUpCam();  // set up camera transformations(gluLookAt)
@@ -413,6 +414,8 @@ GLint _Scene::drawScene()
 
         for (int i = 0; i < 20; i++){
             b[i].drawBullet();
+            //cout << b[0].pos.x << endl;
+
             for (int j = 0; j< numOfObs; j++) {
                 if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4) && b[i].live == true)
                 {
@@ -430,6 +433,7 @@ GLint _Scene::drawScene()
 
                     //std::cout<< "pos y(t):" << t[j].pos.y/10;
                     //std::cout<< "   pos y(b):" << b[i].pos.y << endl;
+
                 }
 
             }
@@ -452,8 +456,13 @@ GLint _Scene::drawScene()
                 obs[i].playerCollision = true;
                 obs[i].collided();
                 hitCount++;
+<<<<<<< HEAD
                 //cout << "Hit Count: " << hitCount << endl;
                 snds->playSound("sounds/playerhit.mp3");
+=======
+                cout << "Hit Count: " << hitCount << endl;
+                snds->playSound("sounds/playerhit2.mp3");
+>>>>>>> 7b4069f7490b305b744a949c9459ea32415c238b
                 mdl3D->actionTrigger = mdl3D->DEATH;
             }
         }
@@ -652,9 +661,9 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
            KbMs->mouseEventDown(mouseX,mouseY);
 
            mouseClicks=(mouseClicks+1) % 20;
-           // b[mouseClicks].src.x = pl->plPos.x;
-           // b[mouseClicks].src.y = pl->plPos.y;
-           // b[mouseClicks].src.z = pl->plPos.z;
+            b[mouseClicks].src.x = mdl3D->pos.x/150 * 15;
+            b[mouseClicks].src.y = mdl3D->pos.y/150 * 15;
+            b[mouseClicks].src.z = mdl3D->pos.z/150 * 15;
 
             b[mouseClicks].des.x = mouseX;
             b[mouseClicks].des.y = mouseY;
@@ -664,6 +673,7 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
             b[mouseClicks].actionTrigger=b[mouseClicks].SHOOT;
             b[mouseClicks].live = true;
             mouseClicks++;
+            snds->playSound("sounds/laser.mp3");
            // snds->playSound("sounds/epic-song.mp3");
           //  mdl3DW->actionTrigger = mdl3DW->ATTACK;
         }

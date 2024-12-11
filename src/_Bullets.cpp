@@ -40,6 +40,7 @@ void _Bullets::drawBullet()
     glEnable(GL_TEXTURE_2D);
 }
 
+
 void _Bullets::bulletAction()
 {
     switch(actionTrigger)
