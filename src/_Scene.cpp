@@ -268,15 +268,6 @@ GLint _Scene::drawScene()
             lv = "LEVEL:  " + to_string(level);
             tm = "TIME: " + to_string(time);
 
-            /*
-            for (int i = 0; i < numOfObs; i++) {
-                if(!obs[i].playerCollision)
-                    glDisable(GL_TEXTURE_2D);
-                else
-                    glEnable(GL_TEXTURE_2D);
-            }
-            //*/
-
             if(hitCount < 3)
                 glColor3f(0, 1, 0);
             else if(hitCount < 5)
@@ -456,13 +447,11 @@ GLint _Scene::drawScene()
                 obs[i].playerCollision = true;
                 obs[i].collided();
                 hitCount++;
-<<<<<<< HEAD
+
                 //cout << "Hit Count: " << hitCount << endl;
                 snds->playSound("sounds/playerhit.mp3");
-=======
-                cout << "Hit Count: " << hitCount << endl;
+                //cout << "Hit Count: " << hitCount << endl;
                 snds->playSound("sounds/playerhit2.mp3");
->>>>>>> 7b4069f7490b305b744a949c9459ea32415c238b
                 mdl3D->actionTrigger = mdl3D->DEATH;
             }
         }
