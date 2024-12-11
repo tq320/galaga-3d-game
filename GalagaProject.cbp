@@ -51,6 +51,7 @@
 		<Unit filename="include/_Camera.h" />
 		<Unit filename="include/_Collision.h" />
 		<Unit filename="include/_Common.h" />
+		<Unit filename="include/_Fonts.h" />
 		<Unit filename="include/_KbMs.h" />
 		<Unit filename="include/_Menu.h" />
 		<Unit filename="include/_ModelLoaderMD2.h" />
@@ -71,6 +72,7 @@
 		<Unit filename="src/_Button.cpp" />
 		<Unit filename="src/_Camera.cpp" />
 		<Unit filename="src/_Collision.cpp" />
+		<Unit filename="src/_Fonts.cpp" />
 		<Unit filename="src/_KbMs.cpp" />
 		<Unit filename="src/_Menu.cpp" />
 		<Unit filename="src/_ModelLoaderMD2.cpp" />

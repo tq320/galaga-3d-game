@@ -15,6 +15,8 @@
 #include<_Camera.h>
 #include<_Timer.h>
 #include<_Bullets.h>
+#include<_Sound.h>
+#include<_Particles.h>
 
 int count = 0;
 _lightSetup *myLight = new _lightSetup();
@@ -34,12 +36,23 @@ _Button *resumeBtn = new _Button();
 _Button *backBtn = new _Button();
 
 _Collision *hit = new _Collision();
-_Obstacle *obs = new _Obstacle[300];
+_Obstacle obs[20];
 _Camera *cam = new _Camera();
 _Timer *sceneTime = new _Timer();
+_Timer *particleTime = new _Timer();
+_Sound *snds = new _Sound();
+_Particles *p = new _Particles();
 
 _Bullets b[20];
 _Fonts *ft = new _Fonts();
+
+float zExplodPos = 0;
+float xExplodPos = 0;
+float yExplodPos = 0;
+bool explosion = false;
+bool firstExplosion = false;
+
+
 
 _Scene::_Scene()
 {
@@ -49,7 +62,6 @@ _Scene::_Scene()
     hitCount = 0;
     numOfObs = 10;
     level = 1;
-    hp = "HEALTH: 7";
 }
 
 _Scene::~_Scene()
@@ -76,7 +88,7 @@ GLint _Scene::initGL()
      plx->parallaxInit("images/asteroidFloor.jfif");
      sky->skyBoxInit();
      sky2->skyBoxinit("images/asteroidst.png");
-     mdl3D->initModel("models/Fighter/fighter.md2");
+     mdl3D->initModel("models/UFO/tris.md2");
 
 
     //Initializing landing menu page
@@ -95,10 +107,16 @@ GLint _Scene::initGL()
     for (int i = 0; i < numOfObs; i++)
     {
         obs[i].initOb(i, "images/asteroid.jfif");
+        obs[i].speed = 2;
     }
 
     //Initializing Fonts
     ft->makeRasterFont();
+
+    snds->initSounds();
+    snds->playMusic("sounds/spacetheme.mp3");
+
+    p->initParticles(0,0,1000,"images/explosion.jpg");
 
     return true;
 }
@@ -252,35 +270,89 @@ GLint _Scene::drawScene()
         //End of Fonts
 
         if (hitCount>=7){
-            resetGame();
+            cam->camInit();
+            plx->parallaxInit("images/asteroidFloor.jfif");
+            sky->skyBoxInit();
+            sky2->skyBoxinit("images/asteroidst.png");
+            mdl3D->initModel("models/UFO/tris.md2");
+            for (int i = 0; i < numOfObs; i++)
+            {
+                obs[i].initOb(i, "images/asteroid.jfif");
+                obs[i].speed = 2;
+            }
+
+            hitCount = 0;
+            level = 1;
+            sceneTime->startTime = clock();
+            snds->playSound("sounds/lose.mp3");
         }
+
         else if (time > 20 && level == 1){
             cam->camInit();
             plx->parallaxInit("images/hyperdrive.jfif");
             sky->skyBoxInit();
             sky2->skyBoxinit("images/nspacest.png");
-            mdl3D->initModel("models/Fighter/fighter.md2");
-            for (int i = 0; i < numOfObs+3; i++)
+            mdl3D->initModel("models/UFO/tris.md2");
+            numOfObs=numOfObs+3;
+
+            for (int i = 0; i < numOfObs; i++)
             {
-                obs[i].initOb(i, "images/asteroid.jfif");
+                int x = rand() % 2;
+
+                if(x==0)
+                {
+                    obs[i].initOb(i, "images/asteroid.jfif");
+                    obs[i].speed=2;
+                    obs[i].scrollOb(true, obs[i].speed);
+
+                }
+                else if (x==1)
+                {
+                    obs[i].initOb(i, "images/ast2.jpg");
+                    obs[i].speed=5;
+                    obs[i].scrollOb(true, obs[i].speed);
+
+                }
             }
             hitCount = 0;
             level = 2;
             sceneTime->startTime = clock();
+            snds->playSound("sounds/levelchange.mp3");
         }
+
         else if (time > 20 && level == 2){
             cam->camInit();
             plx->parallaxInit("images/rainbow.png");
             sky->skyBoxInit();
-            sky2->skyBoxinit("images/skyst.png");
-            mdl3D->initModel("models/Fighter/fighter.md2");
-            for (int i = 0; i < numOfObs+5; i++)
+            sky2->skyBoxinit("images/spacest3.png");
+            mdl3D->initModel("models/UFO/tris.md2");
+            numOfObs=numOfObs+3;
+            for (int i = 0; i < numOfObs; i++)
             {
-                obs[i].initOb(i, "images/asteroid.jfif");
+                int x = rand() % 3;
+                if(x==0)
+                {
+                    obs[i].initOb(i, "images/asteroid.jfif");
+                    obs[i].speed=2;
+                    obs[i].scrollOb(true, obs[i].speed);
+                }
+                else if (x==1)
+                    {
+                    obs[i].initOb(i, "images/ast2.jpg");
+                    obs[i].speed=5;
+                    obs[i].scrollOb(true, obs[i].speed);
+                }
+                else {
+                    obs[i].initOb(i, "images/ast3.png");
+                    obs[i].speed=10;
+                    obs[i].scrollOb(true, obs[i].speed);
+                }
+
             }
             hitCount = 0;
             level = 3;
             sceneTime->startTime = clock();
+            snds->playSound("sounds/levelchange.mp3");
         }
         else if(time > 20 && level == 3){
             menuPage->menuInit("images/victoryPage.png", menuPage->VICTORY);
@@ -310,14 +382,26 @@ GLint _Scene::drawScene()
         glPushMatrix();
        // glRotatef(90, 0, 1, 0);
         mdl3D->Draw();
+        mdl3D->actions();
         glPopMatrix();
 
         for (int i = 0; i < 20; i++){
             b[i].drawBullet();
             for (int j = 0; j< numOfObs; j++) {
-                if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4.0))
+                if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4) && b[i].live == true)
                 {
+                    zExplodPos = obs[j].pos.z;
+                    xExplodPos = obs[j].pos.x;
+                    yExplodPos = obs[j].pos.y;
                     obs[j].collided();
+                    explosion = true;
+
+                    //cout << zExplodPos << endl;
+                    glPushMatrix();
+                    snds->playSound("sounds/explosion.mp3");
+                    b[i].READY;
+                    b[i].drawBullet();
+
                     //std::cout<< "pos y(t):" << t[j].pos.y/10;
                     //std::cout<< "   pos y(b):" << b[i].pos.y << endl;
                 }
@@ -330,23 +414,56 @@ GLint _Scene::drawScene()
         for (int i = 0; i < numOfObs; i++) {
             glPushMatrix();
             obs[i].drawOb();   // draw obstacle in random position
-            obs[i].scrollOb(true, 2);  // make obstacle go towards player
+            obs[i].scrollOb(true, obs[i].speed);  // make obstacle go towards player
             glPopMatrix();
 
             // collision detection
             if (hit->isCubicCollision(mdl3D->pos, obs[i].pos, 4.0)) {
+                zExplodPos = obs[i].pos.z;
+                xExplodPos = obs[i].pos.x;
+                yExplodPos = obs[i].pos.y;
+                explosion = true;
                 obs[i].playerCollision = true;
                 obs[i].collided();
                 hitCount++;
                 cout << "Hit Count: " << hitCount << endl;
+                snds->playSound("sounds/playerhit.mp3");
+                mdl3D->actionTrigger = mdl3D->DEATH;
             }
         }
+
+        // show particles if there is explosion
+        if (explosion && !firstExplosion){
+            particleTime->startTime = clock();
+            firstExplosion = true;
+        }
+
+        if (float(clock() - particleTime->startTime) / CLOCKS_PER_SEC < 0.3 && explosion){
+            glPushMatrix();
+            p->generateParticles(xExplodPos,yExplodPos,zExplodPos);
+            p->drawParticles();
+            p->updateParticles();
+            glPopMatrix();
+        }
+        else{
+            firstExplosion = false;
+            explosion = false;
+        }
+
+
+        // move particle positions somewhere else not on screen
+        // this is needed because the old positions will be kept otherwise
+        // and make it look like an explosion is happening in the old location
+        glPushMatrix();
+        p->generateParticles(5,5,1000);
+        p->updateParticles();
+        glPopMatrix();
 
         // track time for scene/level transition
         clock_t currTime = clock();
         time = float(currTime - sceneTime->startTime) / CLOCKS_PER_SEC;
 
-        cam->des.x = mdl3D->pos.x / 300 * 7.5;
+        cam->des.x = mdl3D->pos.x / 150 * 15;
 
         //cout << cam->des.x << endl;
 
@@ -354,6 +471,8 @@ GLint _Scene::drawScene()
         //cout << "Count: " << count <<endl;
         //count++;
         //cout << mdl3D->pos.x << endl;
+
+
     }
 
 
@@ -378,22 +497,6 @@ void _Scene::resetLevel()
     mdl3D->pos.x = 0;
     mdl3D->pos.y = 4;
     mdl3D->pos.z = -100;
-    sceneTime->startTime = clock();
-}
-
-void _Scene::resetGame()
-{
-    cam->camInit();
-    plx->parallaxInit("images/asteroidFloor.jfif");
-    sky->skyBoxInit();
-    sky2->skyBoxinit("images/asteroidst.png");
-    mdl3D->initModel("models/Fighter/fighter.md2");
-    for (int i = 0; i < numOfObs; i++)
-    {
-        obs[i].initOb(i, "images/asteroid.jfif");
-    }
-    hitCount = 0;
-    level = 1;
     sceneTime->startTime = clock();
 }
 

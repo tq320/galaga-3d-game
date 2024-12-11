@@ -13,7 +13,7 @@ void _Bullets::initBullet(char* fileName)
 {
     pos.x = 0;
     pos.y = 0;
-    pos.z = 0;
+    pos.z = 50;
 
     des.x = 0;
     des.y = 20;
@@ -32,6 +32,7 @@ void _Bullets::drawBullet()
     glPushMatrix();
     if(actionTrigger==SHOOT){
         glTranslatef(pos.x,pos.y,pos.z);
+        glColor3f(1.0f, 0.0f, 0.0f);
         glutSolidSphere(0.5,20,20);
     }
 
@@ -46,7 +47,7 @@ void _Bullets::bulletAction()
         case READY:
             pos.x = 0;
             pos.y = 0;
-            pos.z = 0;
+            pos.z = 50;
             src.x = 0;
             src.y = 0;
             src.z = 0;
@@ -60,7 +61,7 @@ void _Bullets::bulletAction()
         case SHOOT:
             if(live){
                 if(clock()-myTime->startTime<70){
-                    if (t<1)t+=0.001;
+                    if (t<1)t+=0.01;
                     else actionTrigger = READY;
                     pos.x = src.x + t * (des.x - src.x);
                     pos.y = src.y + t * (des.y - src.y);

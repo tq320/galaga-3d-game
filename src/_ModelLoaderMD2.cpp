@@ -115,7 +115,7 @@ int _ModelLoaderMD2::ReadMD2Model(const char* filename, struct md2_model_t* mdl)
 
     for(int i =0; i<mdl->header.num_skins; i++){
         //cout<<mdl->skins[i].name<<endl;
-        myTex->loadTexture("models/Rabbit/Rabbit.jpg");
+        myTex->loadTexture("models/UFO/silver.jpg");
         mdl->tex_id = myTex->tex;
     }
      EndFrame = 39;//mdl->header.num_frames-1;
@@ -272,13 +272,12 @@ void _ModelLoaderMD2::Draw()
   curent_time = (double)glutGet (GLUT_ELAPSED_TIME) / 1000.0;
 
   /* Animate model from frames 0 to num_frames-1 */
-  interp += 10 * (curent_time - last_time);
-  Animate (0, 0, &n, &interp);
+  interp += 5 * (curent_time - last_time);
+  Animate (StartFrame, EndFrame, &n, &interp);
 
-  glScalef(0.025,0.05,0.05);
+  glScalef(0.1,0.1,0.1);
   glTranslatef (pos.x, pos.y, pos.z);
   glRotatef (-90.0f, 1.0, 0.0, 0.0);
-  glRotatef (90, 0.0, 0.0, 1.0);
   glRotatef (dirAngleZ, 0.0, 0.0, 1.0);
 
   /* Draw the model */

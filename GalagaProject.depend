@@ -188,7 +188,7 @@
 1729120731 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_2dplayer.cpp
 	"_2DPlayer.h"
 
-1729554485 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_bullets.cpp
+1733900549 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_bullets.cpp
 	"_Bullets.h"
 
 1731989475 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_button.cpp
@@ -197,7 +197,7 @@
 1732079767 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_camera.cpp
 	"_Camera.h"
 
-1732080614 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
+1733896609 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
 	"_KbMs.h"
 
 1730775350 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_lightsetup.cpp
@@ -206,20 +206,20 @@
 1731989475 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_menu.cpp
 	"_Menu.h"
 
-1732080431 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_modelloadermd2.cpp
+1733896773 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_modelloadermd2.cpp
 	"_ModelLoaderMD2.h"
 
 1730333130 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_models.cpp
 	"_Models.h"
 
-1732082138 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_obstacle.cpp
+1733782174 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_obstacle.cpp
 	"_Obstacle.h"
 	"_TextureLoader.h"
 
 1729725169 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_parallax.cpp
 	"_parallax.h"
 
-1732083588 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
+1733900904 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
 	"_Scene.h"
 	<_lightSetup.h>
 	<_kbMs.h>
@@ -234,6 +234,8 @@
 	<_Camera.h>
 	<_Timer.h>
 	<_Bullets.h>
+	<_Sound.h>
+	<_Particles.h>
 
 1727741822 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_skybox.cpp
 	"_SkyBox.h"
@@ -340,7 +342,7 @@
 1730775335 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_lightsetup.h
 	<_Common.h>
 
-1732081548 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_obstacle.h
+1733882608 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_obstacle.h
 	"_Common.h"
 	"_Timer.h"
 	"_TextureLoader.h"
@@ -358,8 +360,10 @@
 
 1726701428 c:\users\vzzn5\desktop\csci191t\common\include\soil.h
 
-1732081352 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_collision.cpp
+1733895381 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_collision.cpp
 	"_Collision.h"
+
+1733898427 D
 
 1732145773 source:c:\users\billy\3d_galaga\main.cpp
 	<windows.h>
@@ -383,6 +387,117 @@
 	"_2DPlayer.h"
 
 1732145773 c:\users\billy\3d_galaga\include\_2dplayer.h
+
+1731548950 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_sound.h
+	<SNDS/irrKlang.h>
+	<_Common.h>
+
+1731548131 c:\users\vzzn5\desktop\csci191t\common\include\snds\irrklang.h
+	"ik_irrKlangTypes.h"
+	"ik_vec3d.h"
+	"ik_IRefCounted.h"
+	"ik_IVirtualRefCounted.h"
+	"ik_ESoundOutputDrivers.h"
+	"ik_ESoundEngineOptions.h"
+	"ik_EStreamModes.h"
+	"ik_SAudioStreamFormat.h"
+	"ik_ISoundEngine.h"
+	"ik_ISoundSource.h"
+	"ik_ISound.h"
+	"ik_IAudioStream.h"
+	"ik_IAudioStreamLoader.h"
+	"ik_ISoundEffectControl.h"
+	"ik_ISoundStopEventReceiver.h"
+	"ik_IFileFactory.h"
+	"ik_IFileReader.h"
+	"ik_ISoundDeviceList.h"
+	"ik_IAudioRecorder.h"
+	"ik_ISoundMixedOutputReceiver.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_irrklangtypes.h
+	<wchar.h>
+
+1731548131 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_vec3d.h
+	<math.h>
+	"ik_irrKlangTypes.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_irefcounted.h
+	"ik_irrKlangTypes.h"
+
+1731548131 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_ivirtualrefcounted.h
+	"ik_irrKlangTypes.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_esoundoutputdrivers.h
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_esoundengineoptions.h
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_estreammodes.h
+
+1731548131 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_saudiostreamformat.h
+	"ik_IRefCounted.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_isoundengine.h
+	"ik_IRefCounted.h"
+	"ik_vec3d.h"
+	"ik_ISoundSource.h"
+	"ik_ISound.h"
+	"ik_EStreamModes.h"
+	"ik_IFileFactory.h"
+	"ik_ISoundMixedOutputReceiver.h"
+
+1731548131 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_isoundsource.h
+	"ik_IVirtualRefCounted.h"
+	"ik_vec3d.h"
+	"ik_EStreamModes.h"
+	"ik_SAudioStreamFormat.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_isound.h
+	"ik_IVirtualRefCounted.h"
+	"ik_ISoundEffectControl.h"
+	"ik_vec3d.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_isoundeffectcontrol.h
+	"ik_IVirtualRefCounted.h"
+	"ik_vec3d.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_ifilefactory.h
+	"ik_IRefCounted.h"
+
+1731548131 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_isoundmixedoutputreceiver.h
+	"ik_IRefCounted.h"
+	"ik_SAudioStreamFormat.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_iaudiostream.h
+	"ik_IRefCounted.h"
+	"ik_SAudioStreamFormat.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_iaudiostreamloader.h
+	"ik_IRefCounted.h"
+	"ik_IFileReader.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_ifilereader.h
+	"ik_IRefCounted.h"
+
+1731548131 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_isoundstopeventreceiver.h
+	"ik_IRefCounted.h"
+	"ik_SAudioStreamFormat.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_isounddevicelist.h
+	"ik_IRefCounted.h"
+
+1731548130 c:\users\vzzn5\desktop\csci191t\common\include\snds\ik_iaudiorecorder.h
+	"ik_IRefCounted.h"
+	"ik_ISoundSource.h"
+
+1731549414 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_sound.cpp
+	"_Sound.h"
+
+1733899182 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_particles.cpp
+	"_Particles.h"
+
+1733898427 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_particles.h
+
+1733880876 2ce7c43b1eae9700b1d03e355774f31395edf
 	<_Common.h>
 	<_TextureLoader.h>
 	<_Timer.h>
@@ -394,7 +509,7 @@
 1732145773 c:\users\billy\3d_galaga\include\_timer.h
 	<_Common.h>
 
-1732145773 source:c:\users\billy\3d_galaga\src\_bullets.cpp
+1733901602 source:c:\users\billy\3d_galaga\src\_bullets.cpp
 	"_Bullets.h"
 
 1732145773 c:\users\billy\3d_galaga\include\_bullets.h
@@ -419,10 +534,10 @@
 1732145773 c:\users\billy\3d_galaga\include\_camera.h
 	<_Common.h>
 
-1732145773 source:c:\users\billy\3d_galaga\src\_collision.cpp
+1733901602 source:c:\users\billy\3d_galaga\src\_collision.cpp
 	"_Collision.h"
 
-1733899457 source:c:\users\billy\3d_galaga\src\_kbms.cpp
+1733901602 source:c:\users\billy\3d_galaga\src\_kbms.cpp
 	"_KbMs.h"
 
 1733898673 c:\users\billy\3d_galaga\include\_kbms.h
@@ -479,17 +594,17 @@
 1733780475 source:c:\users\billy\3d_galaga\src\_menu.cpp
 	"_Menu.h"
 
-1732145773 source:c:\users\billy\3d_galaga\src\_modelloadermd2.cpp
+1733901602 source:c:\users\billy\3d_galaga\src\_modelloadermd2.cpp
 	"_ModelLoaderMD2.h"
 
 1732145773 source:c:\users\billy\3d_galaga\src\_models.cpp
 	"_Models.h"
 
-1732145773 source:c:\users\billy\3d_galaga\src\_obstacle.cpp
+1733901602 source:c:\users\billy\3d_galaga\src\_obstacle.cpp
 	"_Obstacle.h"
 	"_TextureLoader.h"
 
-1732145773 c:\users\billy\3d_galaga\include\_obstacle.h
+1733901602 c:\users\billy\3d_galaga\include\_obstacle.h
 	"_Common.h"
 	"_Timer.h"
 	"_TextureLoader.h"
@@ -549,4 +664,6 @@
 
 1733880876 c:\users\billy\3d_galaga\include\_fonts.h
 	<_Common.h>
+
+1733880876 >
 
