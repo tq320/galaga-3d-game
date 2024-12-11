@@ -197,7 +197,7 @@
 1732079767 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_camera.cpp
 	"_Camera.h"
 
-1733943379 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
+1733958971 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_kbms.cpp
 	"_KbMs.h"
 
 1730775350 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_lightsetup.cpp
@@ -206,7 +206,7 @@
 1733943379 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_menu.cpp
 	"_Menu.h"
 
-1733943379 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_modelloadermd2.cpp
+1733958971 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_modelloadermd2.cpp
 	"_ModelLoaderMD2.h"
 
 1730333130 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_models.cpp
@@ -219,7 +219,7 @@
 1729725169 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_parallax.cpp
 	"_parallax.h"
 
-1733957147 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
+1733959278 source:c:\users\vzzn5\desktop\csci191t\3d_galaga\src\_scene.cpp
 	"_Scene.h"
 	<_lightSetup.h>
 	<_kbMs.h>
@@ -331,7 +331,7 @@
 	<_TextureLoader.h>
 	<_Timer.h>
 
-1733943379 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_modelloadermd2.h
+1733958971 c:\users\vzzn5\desktop\csci191t\3d_galaga\include\_modelloadermd2.h
 	<_Common.h>
 	<_TextureLoader.h>
 	<_Menu.h>

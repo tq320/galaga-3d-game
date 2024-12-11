@@ -292,6 +292,10 @@ GLint _Scene::drawScene()
             sky->skyBoxInit();
             sky2->skyBoxinit("images/asteroidst.png");
             mdl3D->initModel("models/UFO/tris.md2");
+            mdl3D->pos.x = 0;
+            mdl3D->pos.y = 4;
+            mdl3D->pos.z = -100;
+            numOfObs = 10;
             for (int i = 0; i < numOfObs; i++)
             {
                 obs[i].initOb(i, "images/asteroid.jfif");
@@ -310,6 +314,9 @@ GLint _Scene::drawScene()
             sky->skyBoxInit();
             sky2->skyBoxinit("images/nspacest.png");
             mdl3D->initModel("models/UFO/tris.md2");
+            mdl3D->pos.x = 0;
+            mdl3D->pos.y = 4;
+            mdl3D->pos.z = -100;
             numOfObs=numOfObs+3;
 
             for (int i = 0; i < numOfObs; i++)
@@ -343,6 +350,9 @@ GLint _Scene::drawScene()
             sky->skyBoxInit();
             sky2->skyBoxinit("images/spacest3.png");
             mdl3D->initModel("models/UFO/tris.md2");
+            mdl3D->pos.x = 0;
+            mdl3D->pos.y = 4;
+            mdl3D->pos.z = -100;
             numOfObs=numOfObs+3;
             for (int i = 0; i < numOfObs; i++)
             {
