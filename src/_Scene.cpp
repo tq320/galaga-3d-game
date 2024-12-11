@@ -357,7 +357,7 @@ GLint _Scene::drawScene()
         }
         else if(time > 20 && level == 3){
             menuPage->menuInit("images/victoryPage.png", menuPage->VICTORY);
-            snds->playSound("sounds/win2.mp3");
+            snds->playSound("sounds/win3.mp3");
         }
 
         cam->setUpCam();  // set up camera transformations(gluLookAt)
@@ -611,9 +611,9 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
            KbMs->mouseEventDown(mouseX,mouseY);
 
            mouseClicks=(mouseClicks+1) % 20;
-           // b[mouseClicks].src.x = pl->plPos.x;
-           // b[mouseClicks].src.y = pl->plPos.y;
-           // b[mouseClicks].src.z = pl->plPos.z;
+            b[mouseClicks].src.x = mdl3D->pos.x/150 * 15;
+            b[mouseClicks].src.y = mdl3D->pos.y/150 * 15;
+            b[mouseClicks].src.z = mdl3D->pos.z/150 * 15;
 
             b[mouseClicks].des.x = mouseX;
             b[mouseClicks].des.y = mouseY;
