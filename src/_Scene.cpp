@@ -34,7 +34,7 @@ _Button *resumeBtn = new _Button();
 _Button *backBtn = new _Button();
 
 _Collision *hit = new _Collision();
-_Obstacle *obs = new _Obstacle[300];
+_Obstacle obs[20];
 _Camera *cam = new _Camera();
 _Timer *sceneTime = new _Timer();
 _Sound *snds = new _Sound();
@@ -94,6 +94,7 @@ GLint _Scene::initGL()
     for (int i = 0; i < numOfObs; i++)
     {
         obs[i].initOb(i, "images/asteroid.jfif");
+        obs[i].speed = 2;
     }
 
     snds->initSounds();
@@ -189,36 +190,76 @@ GLint _Scene::drawScene()
             for (int i = 0; i < numOfObs; i++)
             {
                 obs[i].initOb(i, "images/asteroid.jfif");
+                obs[i].speed = 2;
             }
+
             hitCount = 0;
             level = 1;
             sceneTime->startTime = clock();
             snds->playSound("sounds/lose.mp3");
         }
+
         else if (time > 20 && level == 1){
             cam->camInit();
             plx->parallaxInit("images/hyperdrive.jfif");
             sky->skyBoxInit();
             sky2->skyBoxinit("images/nspacest.png");
             mdl3D->initModel("models/Fighter/fighter.md2");
-            for (int i = 0; i < numOfObs+3; i++)
+            numOfObs=numOfObs+3;
+
+            for (int i = 0; i < numOfObs; i++)
             {
-                obs[i].initOb(i, "images/asteroid.jfif");
+                int x = rand() % 2;
+
+                if(x==0)
+                {
+                    obs[i].initOb(i, "images/asteroid.jfif");
+                    obs[i].speed=2;
+                    obs[i].scrollOb(true, obs[i].speed);
+
+                }
+                else if (x==1)
+                {
+                    obs[i].initOb(i, "images/ast2.jpg");
+                    obs[i].speed=5;
+                    obs[i].scrollOb(true, obs[i].speed);
+
+                }
             }
             hitCount = 0;
             level = 2;
             sceneTime->startTime = clock();
             snds->playSound("sounds/levelchange.mp3");
         }
+
         else if (time > 20 && level == 2){
             cam->camInit();
             plx->parallaxInit("images/rainbow.png");
             sky->skyBoxInit();
             sky2->skyBoxinit("images/spacest3.png");
             mdl3D->initModel("models/Fighter/fighter.md2");
-            for (int i = 0; i < numOfObs+5; i++)
+            numOfObs=numOfObs+3;
+            for (int i = 0; i < numOfObs; i++)
             {
-                obs[i].initOb(i, "images/asteroid.jfif");
+                int x = rand() % 3;
+                if(x==0)
+                {
+                    obs[i].initOb(i, "images/asteroid.jfif");
+                    obs[i].speed=2;
+                    obs[i].scrollOb(true, obs[i].speed);
+                }
+                else if (x==1)
+                    {
+                    obs[i].initOb(i, "images/ast2.jpg");
+                    obs[i].speed=5;
+                    obs[i].scrollOb(true, obs[i].speed);
+                }
+                else {
+                    obs[i].initOb(i, "images/ast3.png");
+                    obs[i].speed=10;
+                    obs[i].scrollOb(true, obs[i].speed);
+                }
+
             }
             hitCount = 0;
             level = 3;
@@ -255,10 +296,13 @@ GLint _Scene::drawScene()
         for (int i = 0; i < 20; i++){
             b[i].drawBullet();
             for (int j = 0; j< numOfObs; j++) {
-                if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4.0))
+                if(hit->isCubicCollisionWithSphere(b[i].pos,0.5,obs[j].pos,4))
                 {
                     obs[j].collided();
                     snds->playSound("sounds/explosion.mp3");
+                    b[i].READY;
+                    b[i].drawBullet();
+
                     //std::cout<< "pos y(t):" << t[j].pos.y/10;
                     //std::cout<< "   pos y(b):" << b[i].pos.y << endl;
                 }
@@ -271,7 +315,7 @@ GLint _Scene::drawScene()
         for (int i = 0; i < numOfObs; i++) {
             glPushMatrix();
             obs[i].drawOb();   // draw obstacle in random position
-            obs[i].scrollOb(true, 2);  // make obstacle go towards player
+            obs[i].scrollOb(true, obs[i].speed);  // make obstacle go towards player
             glPopMatrix();
 
             // collision detection
@@ -281,6 +325,7 @@ GLint _Scene::drawScene()
                 hitCount++;
                 cout << "Hit Count: " << hitCount << endl;
                 snds->playSound("sounds/playerhit.mp3");
+
             }
         }
 

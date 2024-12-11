@@ -32,6 +32,7 @@ void _Bullets::drawBullet()
     glPushMatrix();
     if(actionTrigger==SHOOT){
         glTranslatef(pos.x,pos.y,pos.z);
+        glColor3f(1.0f, 0.0f, 0.0f);
         glutSolidSphere(0.5,20,20);
     }
 
@@ -60,7 +61,7 @@ void _Bullets::bulletAction()
         case SHOOT:
             if(live){
                 if(clock()-myTime->startTime<70){
-                    if (t<1)t+=0.001;
+                    if (t<1)t+=0.01;
                     else actionTrigger = READY;
                     pos.x = src.x + t * (des.x - src.x);
                     pos.y = src.y + t * (des.y - src.y);

@@ -23,6 +23,7 @@ class _Obstacle
         void drawOb();
         void scrollOb(bool,float);
         void collided();
+        float speed;
 
 
     protected:
