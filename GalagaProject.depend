@@ -376,7 +376,7 @@
 	<time.h>
 	<cmath>
 
-1733881222 c:\users\billy\3d_galaga\include\_scene.h
+1733897670 c:\users\billy\3d_galaga\include\_scene.h
 	<_Common.h>
 
 1732145773 source:c:\users\billy\3d_galaga\src\_2dplayer.cpp
@@ -422,10 +422,10 @@
 1732145773 source:c:\users\billy\3d_galaga\src\_collision.cpp
 	"_Collision.h"
 
-1733883844 source:c:\users\billy\3d_galaga\src\_kbms.cpp
+1733899457 source:c:\users\billy\3d_galaga\src\_kbms.cpp
 	"_KbMs.h"
 
-1733883473 c:\users\billy\3d_galaga\include\_kbms.h
+1733898673 c:\users\billy\3d_galaga\include\_kbms.h
 	<_Common.h>
 	<_Models.h>
 	<_parallax.h>
@@ -438,6 +438,7 @@
 	<_Button.h>
 	<_Collision.h>
 	<_Timer.h>
+	<_Scene.h>
 
 1732145773 c:\users\billy\3d_galaga\include\_models.h
 	<_Common.h>
@@ -496,7 +497,7 @@
 1732145773 source:c:\users\billy\3d_galaga\src\_parallax.cpp
 	"_parallax.h"
 
-1733882833 source:c:\users\billy\3d_galaga\src\_scene.cpp
+1733898889 source:c:\users\billy\3d_galaga\src\_scene.cpp
 	"_Scene.h"
 	<_lightSetup.h>
 	<_kbMs.h>

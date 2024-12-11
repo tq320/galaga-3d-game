@@ -14,6 +14,7 @@ class _Scene
         GLvoid mouseMapping(int, int);
         void changeTextures(char*,char*,char*);
         void resetLevel();
+        void resetGame();       //Resetting Game;
         void addObstacles(int, char*);
         float time;
         int numOfObs;

@@ -215,7 +215,7 @@ void _KbMs::keyUp(_ModelLoaderMD2* MD2)
 
 /***********************    Menu and Button  KbMs functions    ***************************/
 
-void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start)
+void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC)
 {
     switch(wParam)
     {
@@ -233,14 +233,14 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start)
             mp->menuInit("images/popupPage2.jpg", mp->POPUP);
             btn->btnPos.y = -0.25;
             pause = clock() - start->startTime;
-            cout << "PAUSE: " << pause <<endl;
+            //cout << "PAUSE: " << pause <<endl;
         }
         else if(mp->currentPage == mp->POPUP){
             mp->currentPage = mp->PLAYING;
-            cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
+            //cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
 
             start->startTime = clock() - pause;
-            cout << "Current: " << clock() << " Start2: " << start->startTime  << " Pause: " << pause << endl;
+            //cout << "Current: " << clock() << " Start2: " << start->startTime  << " Pause: " << pause << endl;
         }
         else if(mp->currentPage == mp->CREDITS){
             if(mp->previousPage == mp->MENU){
@@ -254,8 +254,11 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start)
             if(mp->previousPage == mp->MENU){
                 mp->menuInit("images/menuPage.jpeg", mp->MENU);
             }
-            else{
+            else if(mp->previousPage == mp->POPUP){
                 mp->menuInit("images/popupPage2.jpg", mp->POPUP);
+            }
+            else{
+                mp->menuInit("images/victoryPage.png", mp->VICTORY);
             }
             mp->endGame = false;
         }
@@ -269,7 +272,7 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start)
         }
         break;
     case 0x45:              //E Key
-        if(mp->currentPage == mp->MENU || mp->currentPage == mp->POPUP){
+        if(mp->currentPage == mp->MENU || mp->currentPage == mp->POPUP || mp->currentPage == mp->VICTORY){
             mp->previousPage = mp->currentPage;
             mp->menuInit("images/confirmationPage.png", mp->CONFIRMATION);
             mp->endGame = true;
@@ -289,7 +292,10 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start)
         }
         break;
     case 0x4E:              //N Key
-        if(mp->currentPage == mp->MENU || mp->currentPage == mp->POPUP){
+        if(mp->currentPage == mp->MENU || mp->currentPage == mp->VICTORY){
+            if(mp->currentPage == mp->VICTORY){
+                hitC = 10;
+            }
             mp->currentPage = mp->PLAYING;
         }
         break;
@@ -297,10 +303,10 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start)
         if(mp->currentPage == mp->POPUP){
             mp->currentPage = mp->PLAYING;
         }
-        cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
+        //cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
 
         start->startTime = clock() - pause;
-        cout << "Current: " << clock() << " Start2: " << start->startTime  << " Pause: " << pause << endl;
+        //cout << "Current: " << clock() << " Start2: " << start->startTime  << " Pause: " << pause << endl;
         break;
 
     }

@@ -114,7 +114,7 @@ GLint _Scene::drawScene()
 
     //This section will draw the game when game is paused or playing
     //*
-    if(menuPage->currentPage == menuPage->POPUP || menuPage->currentPage == menuPage->PLAYING){
+    if(menuPage->currentPage == menuPage->POPUP){
         glPushMatrix();
         cam->setUpCam();  // set up camera transformations(gluLookAt)
 
@@ -197,17 +197,17 @@ GLint _Scene::drawScene()
                 glPopMatrix();
                 //Help Button
                 glPushMatrix();
-                    hit->isRadialCollision(helpBtn->btnPos, mousePos, 0.01, 0.01, 0.1)?
-                    helpBtn->hovered=true:helpBtn->hovered=false;
-                    helpBtn->drawButton();
+                        hit->isRadialCollision(helpBtn->btnPos, mousePos, 0.01, 0.01, 0.1)?
+                        helpBtn->hovered=true:helpBtn->hovered=false;
+                        helpBtn->drawButton();
                 glPopMatrix();
                 //Credit Button
                 glPushMatrix();
-                if(menuPage->currentPage != menuPage->POPUP){
+                    if(menuPage->currentPage != menuPage->POPUP){
                         hit->isRadialCollision(creditsBtn->btnPos, mousePos, 0.01, 0.01, 0.1)?
                         creditsBtn->hovered=true:creditsBtn->hovered=false;
                         creditsBtn->drawButton();
-                }
+                    }
                 glPopMatrix();
                 //Exit Button
                 glPushMatrix();
@@ -217,7 +217,7 @@ GLint _Scene::drawScene()
                 glPopMatrix();
                 //Back arrow button
                 glPushMatrix();
-                    if(menuPage->currentPage != menuPage->MENU){                //This will make back arrow button only appears pause menu when playing the game
+                    if(menuPage->currentPage != menuPage->MENU && menuPage->currentPage != menuPage->VICTORY){                //This will make back arrow button only appears pause menu when playing the game
                         hit->isRadialCollision(backBtn->btnPos, mousePos, 0.01, 0.01, 0.1)?         //Checking if mouse is "colliding" with the button
                         backBtn->hovered=true:backBtn->hovered=false;
                         backBtn->drawButton();
@@ -252,18 +252,7 @@ GLint _Scene::drawScene()
         //End of Fonts
 
         if (hitCount>=7){
-            cam->camInit();
-            plx->parallaxInit("images/asteroidFloor.jfif");
-            sky->skyBoxInit();
-            sky2->skyBoxinit("images/asteroidst.png");
-            mdl3D->initModel("models/Fighter/fighter.md2");
-            for (int i = 0; i < numOfObs; i++)
-            {
-                obs[i].initOb(i, "images/asteroid.jfif");
-            }
-            hitCount = 0;
-            level = 1;
-            sceneTime->startTime = clock();
+            resetGame();
         }
         else if (time > 20 && level == 1){
             cam->camInit();
@@ -292,6 +281,9 @@ GLint _Scene::drawScene()
             hitCount = 0;
             level = 3;
             sceneTime->startTime = clock();
+        }
+        else if(time > 20 && level == 3){
+            menuPage->menuInit("images/victoryPage.png", menuPage->VICTORY);
         }
 
         cam->setUpCam();  // set up camera transformations(gluLookAt)
@@ -389,6 +381,22 @@ void _Scene::resetLevel()
     sceneTime->startTime = clock();
 }
 
+void _Scene::resetGame()
+{
+    cam->camInit();
+    plx->parallaxInit("images/asteroidFloor.jfif");
+    sky->skyBoxInit();
+    sky2->skyBoxinit("images/asteroidst.png");
+    mdl3D->initModel("models/Fighter/fighter.md2");
+    for (int i = 0; i < numOfObs; i++)
+    {
+        obs[i].initOb(i, "images/asteroid.jfif");
+    }
+    hitCount = 0;
+    level = 1;
+    sceneTime->startTime = clock();
+}
+
 // add additional obstacles to scene
 void _Scene::addObstacles(int num, char* file)
 {
@@ -463,7 +471,7 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     case WM_KEYUP:
          KbMs->wParam = wParam;
          KbMs->keyUp();
-         KbMs->keyUp(menuPage, exitBtn, sceneTime);
+         KbMs->keyUp(menuPage, exitBtn, sceneTime, hitCount);
          KbMs->keyUp(mdl3D);
          break;
 

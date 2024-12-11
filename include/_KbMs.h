@@ -14,6 +14,8 @@
 #include<_Collision.h>
 #include<_Timer.h>
 
+#include<_Scene.h>
+
 class _KbMs
 {
     public:
@@ -32,7 +34,7 @@ class _KbMs
         void keyUp();
         void keyUp(_2DPlayer*);
         void keyUp(_ModelLoaderMD2*);
-        void keyUp(_Menu*, _Button*, _Timer*);            //Key press for Menu and Buttons
+        void keyUp(_Menu*, _Button*, _Timer*, int &);            //Key press for Menu and Buttons
 
         void mouseEventDown(_Button*, _Menu*, _Timer*);        //Left click for Menu and Buttons
         void mouseEventDown(double, double);
