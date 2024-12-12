@@ -619,6 +619,7 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
                 b[mouseClicks].actionTrigger=b[mouseClicks].SHOOT;
                 b[mouseClicks].live = true;
                 mouseClicks++;
+                snds->playSound("sounds/laser.mp3");
                // snds->playSound("sounds/epic-song.mp3");
               //  mdl3DW->actionTrigger = mdl3DW->ATTACK;
             }
