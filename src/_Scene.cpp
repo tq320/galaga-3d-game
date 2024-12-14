@@ -243,7 +243,7 @@ GLint _Scene::drawScene()
                     }
                 glPopMatrix();
         }
-        //The back arrow button will appear for the Help and Credits page
+        //The back arrow button will appear for the Help and Credits page/*
         else if(menuPage->currentPage == menuPage->HELP || menuPage->currentPage == menuPage->CREDITS){
             glPushMatrix();
                 hit->isRadialCollision(backBtn->btnPos, mousePos, 0.01, 0.01, 0.1)?
@@ -631,7 +631,7 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     case WM_KEYUP:
          KbMs->wParam = wParam;
          KbMs->keyUp();
-         KbMs->keyUp(menuPage, exitBtn, sceneTime, hitCount, snds);
+         KbMs->keyUp(menuPage, newGameBtn, resumeBtn, helpBtn, creditsBtn, exitBtn, backBtn, sceneTime, hitCount, snds);
 
 
          if(menuPage->currentPage == menuPage->PLAYING){
@@ -648,12 +648,7 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         mouseMapping(LOWORD(lParam), HIWORD(lParam));
       //  KbMs->mouseEventDown(teaPot,mouseX,mouseY);?
         //*
-        KbMs->mouseEventDown(newGameBtn, menuPage, sceneTime, snds);
-        KbMs->mouseEventDown(resumeBtn, menuPage, sceneTime, snds);
-        KbMs->mouseEventDown(creditsBtn, menuPage, sceneTime, snds);
-        KbMs->mouseEventDown(helpBtn, menuPage, sceneTime, snds);
-        KbMs->mouseEventDown(exitBtn, menuPage, sceneTime, snds);
-        KbMs->mouseEventDown(backBtn, menuPage, sceneTime, snds);
+
 
         if(menuPage->currentPage == menuPage->PLAYING){
            //Left mouse button down inputs that should
@@ -678,6 +673,13 @@ int _Scene::winMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
           //  mdl3DW->actionTrigger = mdl3DW->ATTACK;
         }
         //*/
+
+        KbMs->mouseEventDown(newGameBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(resumeBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(creditsBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(helpBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(exitBtn, menuPage, sceneTime, snds);
+        KbMs->mouseEventDown(backBtn, menuPage, sceneTime, snds);
 
 
 

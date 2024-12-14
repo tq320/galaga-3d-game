@@ -240,7 +240,7 @@ void _KbMs::keyUp(_ModelLoaderMD2* MD2)
 
 /***********************    Menu and Button  KbMs functions    ***************************/
 
-void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC, _Sound *snds)
+void _KbMs::keyUp(_Menu* mp, _Button* ngBtn, _Button* rsBtn, _Button* hlBtn, _Button* crBtn, _Button* exBtn, _Button* bkBtn, _Timer* start, int &hitC, _Sound *snds)
 {
     switch(wParam)
     {
@@ -257,19 +257,19 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC, _Sound *snd
         if(mp->currentPage == mp->PLAYING){
             snds->pauseSound("sounds/spacetheme.mp3");
             mp->menuInit("images/popupPage2.jpg", mp->POPUP);
-            btn->btnPos.y = -0.25;
+            exBtn->btnPos.y = -0.25;
             pause = clock() - start->startTime;
             //cout << "PAUSE: " << pause <<endl;
         }
         else if(mp->currentPage == mp->POPUP){
-            snds->playMusic("sounds/spacetheme.mp3");
             mp->currentPage = mp->PLAYING;
+            snds->playMusic("sounds/spacetheme.mp3");
             //cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
 
             start->startTime = clock() - pause;
             //cout << "Current: " << clock() << " Start2: " << start->startTime  << " Pause: " << pause << endl;
         }
-        else if(mp->currentPage == mp->CREDITS){
+        else if(mp->currentPage == mp->CREDITS  || mp->currentPage == mp->HELP){
             if(mp->previousPage == mp->MENU){
                 mp->menuInit("images/menuPage.jpeg", mp->MENU);
             }
@@ -277,14 +277,14 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC, _Sound *snd
                 mp->menuInit("images/popupPage2.jpg", mp->POPUP);
             }
         }
-        else if(mp->currentPage == mp->CONFIRMATION || mp->currentPage == mp->HELP){
+        else if(mp->currentPage == mp->CONFIRMATION){
             if(mp->previousPage == mp->MENU){
                 mp->menuInit("images/menuPage.jpeg", mp->MENU);
             }
             else if(mp->previousPage == mp->POPUP){
                 mp->menuInit("images/popupPage2.jpg", mp->POPUP);
             }
-            else{
+            else if(mp->previousPage == mp->VICTORY){
                 mp->menuInit("images/victoryPage.png", mp->VICTORY);
             }
             mp->endGame = false;
@@ -338,6 +338,13 @@ void _KbMs::keyUp(_Menu* mp, _Button* btn, _Timer* start, int &hitC, _Sound *snd
         break;
 
     }
+    ngBtn->hovered = false;
+    rsBtn->hovered = false;
+    hlBtn->hovered = false;
+    crBtn->hovered = false;
+    exBtn->hovered = false;
+    bkBtn->hovered = false;
+
 
 }
 
@@ -380,8 +387,8 @@ void _KbMs::mouseEventDown(_Button *btn, _Menu *mp, _Timer* start, _Sound *snds)
             break;
         case btn->BACK:
             if(mp->currentPage == mp->POPUP){
-                snds->playMusic("sounds/spacetheme.mp3");
                 mp->currentPage = mp->PLAYING;
+                snds->playMusic("sounds/spacetheme.mp3");
                 //cout << "Current: " << clock() << " Start1: " << start->startTime  << " Pause: " << pause << endl;
 
                 start->startTime = clock() - pause;
